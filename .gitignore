@@ -1,0 +1,28 @@
+# Build outputs
+build/
+dist/
+out/
+
+# Logs & caches
+logs/
+*.log
+.cache/
+
+# Dependencies & environments
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local data & secrets
+.env
+.env.*
+!.env.example
+data/
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
