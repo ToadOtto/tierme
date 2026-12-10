@@ -1,0 +1,173 @@
+"use client";
+
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { dictionaries, type Dictionary, type Locale } from "@/lib/i18n";
+import {
+  getTelegramWebApp,
+  isDevBypassClient,
+} from "@/lib/telegram-client";
+import type { TelegramUser } from "@/lib/types";
+
+interface ToastMessage {
+  id: number;
+  text: string;
+  tone: "info" | "success" | "error";
+}
+
+interface AppContextValue {
+  locale: Locale;
+  setLocale: (loc: Locale) => void;
+  t: Dictionary;
+  isReady: boolean;
+  isAuthorized: boolean;
+  isDevBypass: boolean;
+  tgUser: TelegramUser | null;
+  startParam: string | null;
+  showToast: (text: string, tone?: "info" | "success" | "error") => void;
+}
+
+const AppContext = createContext<AppContextValue | null>(null);
+
+const LANG_STORAGE_KEY = "tierme_locale";
+
+export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>("ru");
+  const [isReady, setIsReady] = useState(false);
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [isDevBypass, setIsDevBypass] = useState(false);
+  const [tgUser, setTgUser] = useState<TelegramUser | null>(null);
+  const [startParam, setStartParam] = useState<string | null>(null);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  // Restore saved locale (defaults to Russian)
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "ru" || saved === "en") {
+        setLocaleState(saved);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const setLocale = useCallback((loc: Locale) => {
+    setLocaleState(loc);
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, loc);
+      document.documentElement.lang = loc;
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  // Initialize Telegram WebApp SDK
+  useEffect(() => {
+    const init = () => {
+      const tg = getTelegramWebApp();
+      if (tg && tg.initData && tg.initData.length > 0) {
+        try {
+          tg.ready();
+          tg.expand();
+          tg.disableVerticalSwipes?.();
+        } catch {
+          // Ignore SDK quirks on older Telegram versions
+        }
+        setTgUser(tg.initDataUnsafe?.user ?? null);
+        setStartParam(tg.initDataUnsafe?.start_param ?? null);
+        setIsAuthorized(true);
+        setIsDevBypass(false);
+        setIsReady(true);
+        return;
+      }
+
+      if (isDevBypassClient()) {
+        setTgUser({
+          id: 999999001,
+          first_name: "Local Dev",
+          username: "tierme_dev",
+        });
+        setIsAuthorized(true);
+        setIsDevBypass(true);
+        setIsReady(true);
+        return;
+      }
+
+      setIsAuthorized(false);
+      setIsDevBypass(false);
+      setIsReady(true);
+    };
+
+    // Slight defer if script just loaded
+    init();
+  }, []);
+
+  const showToast = useCallback(
+    (text: string, tone: "info" | "success" | "error" = "info") => {
+      const id = Date.now();
+      setToast({ id, text, tone });
+      window.setTimeout(() => {
+        setToast((prev) => (prev?.id === id ? null : prev));
+      }, 2800);
+    },
+    []
+  );
+
+  const value = useMemo<AppContextValue>(
+    () => ({
+      locale,
+      setLocale,
+      t: dictionaries[locale],
+      isReady,
+      isAuthorized,
+      isDevBypass,
+      tgUser,
+      startParam,
+      showToast,
+    }),
+    [
+      locale,
+      setLocale,
+      isReady,
+      isAuthorized,
+      isDevBypass,
+      tgUser,
+      startParam,
+      showToast,
+    ]
+  );
+
+  return (
+    <AppContext.Provider value={value}>
+      {children}
+      {toast && (
+        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center">
+          <div
+            className={`px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl backdrop-blur-md border transition-all ${
+              toast.tone === "error"
+                ? "bg-red-600/95 text-white border-red-400/40"
+                : toast.tone === "success"
+                  ? "bg-emerald-600/95 text-white border-emerald-400/40"
+                  : "bg-slate-800/95 text-white border-slate-600/50"
+            }`}
+          >
+            {toast.text}
+          </div>
+        </div>
+      )}
+    </AppContext.Provider>
+  );
+}
+
+export function useApp(): AppContextValue {
+  const ctx = useContext(AppContext);
+  if (!ctx) throw new Error("useApp must be used inside AppProvider");
+  return ctx;
+}

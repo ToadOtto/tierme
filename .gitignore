@@ -1,7 +1,11 @@
 # Build outputs
+.next/
+.vercel/
 build/
 dist/
 out/
+next-env.d.ts
+*.tsbuildinfo
 
 # Logs & caches
 logs/
