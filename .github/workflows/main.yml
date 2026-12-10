@@ -1,0 +1,37 @@
+name: Supabase Keep-Alive Ping
+
+
+on:
+  schedule:
+    # Runs every 5 days at 09:00 UTC to keep Supabase Free tier from pausing after 7 days of inactivity
+    - cron: "0 9 */5 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping TierMe health endpoint
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          HEALTH_CHECK_SECRET: ${{ secrets.HEALTH_CHECK_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "APP_URL repository variable is not set yet. Skipping ping."
+            echo "Set Settings -> Secrets and variables -> Actions -> Variables -> APP_URL (e.g. https://tierme.vercel.app)"
+            exit 0
+          fi
+
+          URL="${APP_URL%/}/api/health"
+          echo "Pinging $URL ..."
+
+          if [ -n "$HEALTH_CHECK_SECRET" ]; then
+            HTTP_CODE=$(curl -sS -o /tmp/health.json -w "%{http_code}" -H "x-health-secret: $HEALTH_CHECK_SECRET" "$URL")
+          else
+            HTTP_CODE=$(curl -sS -o /tmp/health.json -w "%{http_code}" "$URL")
+          fi
+
+          cat /tmp/health.json
+          echo ""
+          echo "HTTP status: $HTTP_CODE"
+          test "$HTTP_CODE" -eq 200
