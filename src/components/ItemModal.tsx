@@ -249,7 +249,6 @@ export function ItemModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder={t.itemNamePlaceholder}
               maxLength={80}
               required
               autoFocus
@@ -334,7 +333,6 @@ export function ItemModal({
                   step={0.5}
                   value={score}
                   onChange={(e) => setScore(e.target.value)}
-                  placeholder="9.5"
                   className="w-full rounded-xl px-3.5 py-2 text-sm border outline-none focus:ring-2 focus:ring-blue-500/60"
                   style={{
                     backgroundColor: "var(--bg)",
@@ -349,7 +347,6 @@ export function ItemModal({
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder={t.notePlaceholder}
                   rows={2}
                   maxLength={300}
                   className="w-full rounded-xl px-3.5 py-2 text-sm border outline-none focus:ring-2 focus:ring-blue-500/60 resize-none"

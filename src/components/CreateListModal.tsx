@@ -1,36 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Layers, ListOrdered, X } from "lucide-react";
 import { useApp } from "./AppProvider";
-import {
-  CATEGORY_EMOJI,
-  CATEGORY_IDS,
-  type CategoryId,
-  type ListMode,
-} from "@/lib/types";
+import type { ListMode } from "@/lib/types";
 import { triggerHaptic } from "@/lib/telegram-client";
 
 interface CreateListModalProps {
   open: boolean;
+  defaultMode?: ListMode;
   onClose: () => void;
   onCreate: (data: {
     title: string;
-    category: CategoryId;
     mode: ListMode;
   }) => Promise<void>;
 }
 
 export function CreateListModal({
   open,
+  defaultMode = "tier",
   onClose,
   onCreate,
 }: CreateListModalProps) {
   const { t } = useApp();
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState<CategoryId>("games");
-  const [mode, setMode] = useState<ListMode>("tier");
+  const [mode, setMode] = useState<ListMode>(defaultMode);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setMode(defaultMode);
+    }
+  }, [open, defaultMode]);
 
   if (!open) return null;
 
@@ -40,11 +41,10 @@ export function CreateListModal({
     if (!trimmed || submitting) return;
     setSubmitting(true);
     try {
-      await onCreate({ title: trimmed, category, mode });
+      await onCreate({ title: trimmed, mode });
       triggerHaptic("success");
       setTitle("");
-      setCategory("games");
-      setMode("tier");
+      setMode(defaultMode);
       onClose();
     } finally {
       setSubmitting(false);
@@ -81,7 +81,6 @@ export function CreateListModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder={t.listTitlePlaceholder}
               maxLength={100}
               autoFocus
               required
@@ -141,40 +140,6 @@ export function CreateListModal({
                   {t.modeRankDesc}
                 </div>
               </button>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-1.5">
-              {t.categoryLabel}
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {CATEGORY_IDS.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => {
-                    setCategory(cat);
-                    triggerHaptic("selection");
-                  }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer inline-flex items-center gap-1.5 ${
-                    category === cat
-                      ? "bg-blue-500 text-white border-blue-500 shadow-sm"
-                      : "hover:bg-white/5"
-                  }`}
-                  style={
-                    category === cat
-                      ? undefined
-                      : {
-                          backgroundColor: "var(--bg)",
-                          borderColor: "var(--border)",
-                        }
-                  }
-                >
-                  <span>{CATEGORY_EMOJI[cat]}</span>
-                  <span>{t.categories[cat]}</span>
-                </button>
-              ))}
             </div>
           </div>
 

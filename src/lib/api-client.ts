@@ -47,7 +47,7 @@ export const api = {
 
   createList: (payload: {
     title: string;
-    category: CategoryId;
+    category?: CategoryId;
     mode: ListMode;
     tiers?: TierDefinition[];
   }) =>

@@ -119,7 +119,6 @@ export function TierSettingsModal({
                   type="text"
                   value={row.label}
                   maxLength={20}
-                  placeholder={t.tierLabelPlaceholder}
                   onChange={(e) => updateRow(index, { label: e.target.value })}
                   className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-sm border outline-none focus:ring-1 focus:ring-blue-500"
                   style={{

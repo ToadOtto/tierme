@@ -9,7 +9,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { TierBoard } from "@/components/TierBoard";
 import { RankBoard } from "@/components/RankBoard";
 import { api } from "@/lib/api-client";
-import { CATEGORY_EMOJI, type TierListWithItems } from "@/lib/types";
+import type { TierListWithItems } from "@/lib/types";
 
 export default function SharedListPage() {
   const params = useParams<{ slug: string }>();
@@ -131,7 +131,7 @@ export default function SharedListPage() {
             </div>
             <div className="min-w-0">
               <div className="font-bold text-sm truncate">
-                {CATEGORY_EMOJI[list.category]} {list.title}
+                {list.title}
               </div>
               <div className="text-[11px] opacity-65 truncate">
                 {t.sharedBy}{" "}

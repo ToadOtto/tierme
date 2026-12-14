@@ -23,11 +23,10 @@ import {
   getTelegramWebApp,
   triggerHaptic,
 } from "@/lib/telegram-client";
-import {
-  CATEGORY_EMOJI,
-  type TierDefinition,
-  type TierItem,
-  type TierListWithItems,
+import type {
+  TierDefinition,
+  TierItem,
+  TierListWithItems,
 } from "@/lib/types";
 
 export default function ListEditorPage() {
@@ -362,7 +361,7 @@ export default function ListEditorPage() {
                   className="text-left block max-w-full cursor-pointer group"
                 >
                   <div className="font-bold text-sm sm:text-base truncate group-hover:text-blue-400 transition">
-                    {CATEGORY_EMOJI[list.category]} {list.title}
+                    {list.title}
                   </div>
                 </button>
               )}

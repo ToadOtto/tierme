@@ -16,13 +16,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { TelegramGate } from "@/components/TelegramGate";
 import { CreateListModal } from "@/components/CreateListModal";
 import { api } from "@/lib/api-client";
-import {
-  CATEGORY_EMOJI,
-  CATEGORY_IDS,
-  type CategoryId,
-  type ListMode,
-  type TierList,
-} from "@/lib/types";
+import type { ListMode, TierList } from "@/lib/types";
 import { triggerHaptic } from "@/lib/telegram-client";
 
 export default function HomePage() {
@@ -39,9 +33,7 @@ export default function HomePage() {
 
   const [lists, setLists] = useState<TierList[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">(
-    "all"
-  );
+  const [activeTab, setActiveTab] = useState<ListMode>("tier");
   const [createOpen, setCreateOpen] = useState(false);
 
   // Deep link support: https://t.me/<bot>?startapp=<slug>
@@ -73,13 +65,11 @@ export default function HomePage() {
   }, [isReady, isAuthorized, loadLists]);
 
   const filteredLists = useMemo(() => {
-    if (selectedCategory === "all") return lists;
-    return lists.filter((l) => l.category === selectedCategory);
-  }, [lists, selectedCategory]);
+    return lists.filter((l) => l.mode === activeTab);
+  }, [lists, activeTab]);
 
   const handleCreateList = async (data: {
     title: string;
-    category: CategoryId;
     mode: ListMode;
   }) => {
     try {
@@ -125,7 +115,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-dvh pb-24 sm:pb-12">
+    <div className="min-h-dvh pb-28">
       {/* Top sticky header */}
       <header
         className="sticky top-0 z-30 border-b backdrop-blur-md"
@@ -162,67 +152,56 @@ export default function HomePage() {
 
           <div className="flex items-center gap-2 shrink-0">
             <LanguageToggle />
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 transition cursor-pointer shadow-sm"
-            >
-              <Plus className="w-4 h-4" />
-              {t.newList}
-            </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 pt-4 space-y-4">
-        {/* Category filter bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+      <main className="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+        {/* Top rounded segmented navbar: Tier Lists vs Rankings */}
+        <div
+          role="tablist"
+          aria-label={t.myLists}
+          className="max-w-sm mx-auto rounded-full p-1 border grid grid-cols-2 gap-1"
+          style={{
+            backgroundColor: "var(--bg-secondary)",
+            borderColor: "var(--border)",
+          }}
+        >
           <button
             type="button"
-            onClick={() => setSelectedCategory("all")}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border shrink-0 transition cursor-pointer ${
-              selectedCategory === "all"
-                ? "bg-blue-500 text-white border-blue-500 shadow-xs"
-                : "hover:bg-white/5"
+            role="tab"
+            aria-selected={activeTab === "tier"}
+            onClick={() => {
+              setActiveTab("tier");
+              triggerHaptic("selection");
+            }}
+            className={`py-2 px-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+              activeTab === "tier"
+                ? "bg-neutral-700 text-white shadow-sm"
+                : "opacity-65 hover:opacity-100"
             }`}
-            style={
-              selectedCategory === "all"
-                ? undefined
-                : {
-                    backgroundColor: "var(--bg-secondary)",
-                    borderColor: "var(--border)",
-                  }
-            }
           >
-            {t.allCategories}
+            <Layers className="w-4 h-4" />
+            <span>{t.tabTierLists}</span>
           </button>
 
-          {CATEGORY_IDS.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setSelectedCategory(cat);
-                triggerHaptic("selection");
-              }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border shrink-0 inline-flex items-center gap-1.5 transition cursor-pointer ${
-                selectedCategory === cat
-                  ? "bg-blue-500 text-white border-blue-500 shadow-xs"
-                  : "hover:bg-white/5"
-              }`}
-              style={
-                selectedCategory === cat
-                  ? undefined
-                  : {
-                      backgroundColor: "var(--bg-secondary)",
-                      borderColor: "var(--border)",
-                    }
-              }
-            >
-              <span>{CATEGORY_EMOJI[cat]}</span>
-              <span>{t.categories[cat]}</span>
-            </button>
-          ))}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "rank"}
+            onClick={() => {
+              setActiveTab("rank");
+              triggerHaptic("selection");
+            }}
+            className={`py-2 px-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+              activeTab === "rank"
+                ? "bg-neutral-700 text-white shadow-sm"
+                : "opacity-65 hover:opacity-100"
+            }`}
+          >
+            <ListOrdered className="w-4 h-4" />
+            <span>{t.tabRankings}</span>
+          </button>
         </div>
 
         {/* Content */}
@@ -241,27 +220,25 @@ export default function HomePage() {
           </div>
         ) : filteredLists.length === 0 ? (
           <div
-            className="rounded-2xl border p-8 text-center space-y-4 max-w-md mx-auto mt-8"
+            className="rounded-2xl border p-8 text-center space-y-2 max-w-md mx-auto mt-8"
             style={{
               backgroundColor: "var(--bg-secondary)",
               borderColor: "var(--border)",
             }}
           >
-            <div className="text-4xl">🏆</div>
-            <div className="space-y-1.5">
-              <h2 className="text-lg font-bold">{t.emptyListsTitle}</h2>
-              <p className="text-xs sm:text-sm opacity-70 leading-relaxed">
-                {t.emptyListsDesc}
-              </p>
+            <div className="text-3xl opacity-80">
+              {activeTab === "tier" ? "🗂️" : "🏆"}
             </div>
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 transition cursor-pointer shadow-md"
-            >
-              <Plus className="w-4 h-4" />
-              {t.createFirstList}
-            </button>
+            <h2 className="text-base font-bold">
+              {activeTab === "tier"
+                ? t.emptyTierListsTitle
+                : t.emptyRankingsTitle}
+            </h2>
+            <p className="text-xs sm:text-sm opacity-65 leading-relaxed">
+              {activeTab === "tier"
+                ? t.emptyTierListsDesc
+                : t.emptyRankingsDesc}
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -269,42 +246,25 @@ export default function HomePage() {
               <div
                 key={list.id}
                 onClick={() => router.push(`/list/${list.id}`)}
-                className="group rounded-2xl border p-4 flex flex-col justify-between gap-3 hover:border-blue-500/60 active:scale-[0.99] transition cursor-pointer shadow-sm"
+                className="group rounded-2xl border p-4 flex flex-col justify-between gap-3 hover:border-white/30 active:scale-[0.99] transition cursor-pointer shadow-sm"
                 style={{
                   backgroundColor: "var(--bg-secondary)",
                   borderColor: "var(--border)",
                 }}
               >
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-white/10">
-                        {CATEGORY_EMOJI[list.category]}{" "}
-                        {t.categories[list.category]}
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-blue-500/15 text-blue-300">
-                        {list.mode === "tier" ? (
-                          <Layers className="w-3 h-3" />
-                        ) : (
-                          <ListOrdered className="w-3 h-3" />
-                        )}
-                        {list.mode === "tier" ? t.modeTier : t.modeRank}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => handleDeleteList(e, list.id)}
-                      className="p-1.5 rounded-lg opacity-50 hover:opacity-100 hover:text-red-400 hover:bg-red-500/15 transition cursor-pointer"
-                      title={t.deleteBtn}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <h2 className="font-bold text-base leading-snug line-clamp-2">
+                <div className="flex items-start justify-between gap-2">
+                  <h2 className="font-bold text-base leading-snug line-clamp-2 pt-0.5">
                     {list.title}
                   </h2>
+
+                  <button
+                    type="button"
+                    onClick={(e) => handleDeleteList(e, list.id)}
+                    className="p-1.5 -mr-1 -mt-1 rounded-lg opacity-50 hover:opacity-100 hover:text-red-400 hover:bg-red-500/15 transition cursor-pointer shrink-0"
+                    title={t.deleteBtn}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                 </div>
 
                 {/* Mini preview strip */}
@@ -338,7 +298,7 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
-                  ) : (
+                  ) : list.mode === "tier" ? (
                     <div className="flex gap-1">
                       {(list.tiers ?? []).slice(0, 5).map((tier) => (
                         <span
@@ -348,7 +308,7 @@ export default function HomePage() {
                         />
                       ))}
                     </div>
-                  )}
+                  ) : null}
 
                   <div className="flex items-center justify-between text-[11px] opacity-65 pt-0.5">
                     <span>{t.itemsCount(list.item_count ?? 0)}</span>
@@ -373,20 +333,22 @@ export default function HomePage() {
         )}
       </main>
 
-      {/* Mobile Floating Action Button */}
-      <div className="fixed bottom-5 right-4 sm:hidden pb-safe z-30">
+      {/* Centered minimalist circular create button */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 pb-safe">
         <button
           type="button"
           onClick={() => setCreateOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold text-white bg-blue-500 hover:bg-blue-600 active:scale-95 transition shadow-xl shadow-blue-500/30 cursor-pointer"
+          aria-label={t.newList}
+          title={t.newList}
+          className="w-14 h-14 rounded-full bg-neutral-700/90 hover:bg-neutral-600 active:scale-95 text-neutral-100 border border-white/15 shadow-xl backdrop-blur-md flex items-center justify-center transition cursor-pointer"
         >
-          <Plus className="w-5 h-5" />
-          {t.newList}
+          <Plus className="w-6 h-6" strokeWidth={2.2} />
         </button>
       </div>
 
       <CreateListModal
         open={createOpen}
+        defaultMode={activeTab}
         onClose={() => setCreateOpen(false)}
         onCreate={handleCreateList}
       />
