@@ -57,91 +57,42 @@ body {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-/* Liquid top-to-bottom TierMaker gradient background */
-.liquid-base {
-  background-image: linear-gradient(
-    180deg,
-    #ff7f7f 0%,
-    #ffbf7f 17%,
-    #ffff7f 33%,
-    #7fff7f 50%,
-    #7fbfff 67%,
-    #7f7fff 83%,
-    #ff7fff 100%
-  );
-  background-size: 100% 150%;
-  background-position: 50% 0%;
-  animation: liquid-flow 16s ease-in-out infinite alternate;
-  will-change: background-position;
+/* Alternating tier-colored tile marquee background */
+.tier-marquee-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
 }
 
-.liquid-blob {
-  position: absolute;
-  border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
-  opacity: 0.85;
-  mix-blend-mode: screen;
-  will-change: transform, border-radius;
+.tier-marquee-left {
+  animation: tier-marquee-left 45s linear infinite;
 }
 
-@keyframes liquid-flow {
+.tier-marquee-right {
+  animation: tier-marquee-right 45s linear infinite;
+}
+
+@keyframes tier-marquee-left {
   0% {
-    background-position: 50% 0%;
-  }
-  50% {
-    background-position: 50% 100%;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    background-position: 50% 15%;
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@keyframes liquid-drift-a {
-  0%,
+@keyframes tier-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
   100% {
-    transform: translate3d(-6%, -3%, 0) scale(1, 0.96) rotate(0deg);
-    border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
-  }
-  33% {
-    transform: translate3d(10%, 5%, 0) scale(1.12, 1.05) rotate(12deg);
-    border-radius: 58% 42% 48% 52% / 44% 58% 42% 56%;
-  }
-  66% {
-    transform: translate3d(3%, -6%, 0) scale(0.95, 1.1) rotate(-10deg);
-    border-radius: 40% 60% 52% 48% / 60% 42% 58% 40%;
-  }
-}
-
-@keyframes liquid-drift-b {
-  0%,
-  100% {
-    transform: translate3d(6%, 3%, 0) scale(1.05, 0.95) rotate(0deg);
-    border-radius: 52% 48% 42% 58% / 46% 56% 44% 54%;
-  }
-  40% {
-    transform: translate3d(-11%, -4%, 0) scale(0.96, 1.12) rotate(-14deg);
-    border-radius: 42% 58% 55% 45% / 58% 40% 60% 42%;
-  }
-  75% {
-    transform: translate3d(-3%, 7%, 0) scale(1.1, 1.02) rotate(9deg);
-    border-radius: 60% 40% 46% 54% / 48% 54% 46% 52%;
-  }
-}
-
-@keyframes liquid-drift-c {
-  0%,
-  100% {
-    transform: translate3d(0%, -4%, 0) scale(1.02, 1.04) rotate(-4deg);
-    border-radius: 48% 52% 56% 44% / 54% 46% 52% 48%;
-  }
-  50% {
-    transform: translate3d(-8%, 6%, 0) scale(1.14, 0.94) rotate(14deg);
-    border-radius: 56% 44% 40% 60% / 42% 58% 46% 54%;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liquid-base,
-  .liquid-blob {
+  .tier-marquee-track {
     animation: none !important;
   }
 }

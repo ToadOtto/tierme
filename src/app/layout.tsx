@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { AppProvider } from "@/components/AppProvider";
-import { LiquidBackground } from "@/components/LiquidBackground";
+import { TierMarqueeBackground } from "@/components/TierMarqueeBackground";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-blue-500/30">
-        <LiquidBackground />
+        <TierMarqueeBackground />
         <div className="relative z-10 min-h-dvh">
           <AppProvider>{children}</AppProvider>
         </div>
