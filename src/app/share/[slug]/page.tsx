@@ -6,6 +6,7 @@ import { Download, Layers, Loader2, Send } from "lucide-react";
 import { toPng } from "html-to-image";
 import { useApp } from "@/components/AppProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { TierBoard } from "@/components/TierBoard";
 import { RankBoard } from "@/components/RankBoard";
 import { api } from "@/lib/api-client";
@@ -74,12 +75,7 @@ export default function SharedListPage() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-dvh flex items-center justify-center gap-2 text-sm opacity-75">
-        <Loader2 className="w-5 h-5 animate-spin" />
-        {t.loading}
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (notFound || !list) {

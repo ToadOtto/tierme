@@ -66,11 +66,11 @@ body {
 }
 
 .tier-marquee-left {
-  animation: tier-marquee-left 45s linear infinite;
+  animation: tier-marquee-left 60s linear infinite;
 }
 
 .tier-marquee-right {
-  animation: tier-marquee-right 45s linear infinite;
+  animation: tier-marquee-right 60s linear infinite;
 }
 
 @keyframes tier-marquee-left {

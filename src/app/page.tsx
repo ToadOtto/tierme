@@ -6,13 +6,13 @@ import {
   Globe,
   Layers,
   ListOrdered,
-  Loader2,
   Lock,
   Plus,
   Trash2,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { TelegramGate } from "@/components/TelegramGate";
 import { CreateListModal } from "@/components/CreateListModal";
 import { api } from "@/lib/api-client";
@@ -103,15 +103,15 @@ export default function HomePage() {
   };
 
   if (!isReady) {
-    return (
-      <div className="min-h-dvh flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin opacity-70" />
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (!isAuthorized) {
     return <TelegramGate />;
+  }
+
+  if (loading && lists.length === 0) {
+    return <LoadingScreen />;
   }
 
   return (
