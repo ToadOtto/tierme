@@ -11,7 +11,6 @@ import {
   Trash2,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { LanguageToggle } from "@/components/LanguageToggle";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { TelegramGate } from "@/components/TelegramGate";
 import { CreateListModal } from "@/components/CreateListModal";
@@ -25,8 +24,6 @@ export default function HomePage() {
     t,
     isReady,
     isAuthorized,
-    isDevBypass,
-    tgUser,
     startParam,
     showToast,
   } = useApp();
@@ -116,93 +113,65 @@ export default function HomePage() {
 
   return (
     <div className="min-h-dvh pb-28">
-      {/* Top sticky header */}
+      {/* Fixed scroll-locked top bar with mode switcher */}
       <header
-        className="sticky top-0 z-30 border-b backdrop-blur-md"
+        className="fixed top-0 inset-x-0 z-30 border-b backdrop-blur-md"
         style={{
           backgroundColor:
-            "color-mix(in srgb, var(--bg) 88%, transparent)",
+            "color-mix(in srgb, var(--bg) 78%, transparent)",
           borderColor: "var(--border)",
         }}
       >
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 via-amber-400 to-blue-500 flex items-center justify-center shrink-0 shadow-sm">
-              <Layers className="w-4 h-4 text-white" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="font-extrabold text-base tracking-tight truncate">
-                  {t.appName}
-                </h1>
-                {isDevBypass && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">
-                    DEV
-                  </span>
-                )}
-              </div>
-              {tgUser && (
-                <p className="text-[11px] opacity-60 truncate">
-                  {tgUser.first_name}
-                  {tgUser.username ? ` · @${tgUser.username}` : ""}
-                </p>
-              )}
-            </div>
-          </div>
+        <div className="max-w-5xl mx-auto px-4 py-2.5">
+          <div
+            role="tablist"
+            aria-label={t.myLists}
+            className="max-w-sm mx-auto rounded-full p-1 border grid grid-cols-2 gap-1"
+            style={{
+              backgroundColor: "var(--bg-secondary)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "tier"}
+              onClick={() => {
+                setActiveTab("tier");
+                triggerHaptic("selection");
+              }}
+              className={`py-2 px-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                activeTab === "tier"
+                  ? "bg-neutral-700 text-white shadow-sm"
+                  : "opacity-65 hover:opacity-100"
+              }`}
+            >
+              <Layers className="w-4 h-4" />
+              <span>{t.tabTierLists}</span>
+            </button>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <LanguageToggle />
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "rank"}
+              onClick={() => {
+                setActiveTab("rank");
+                triggerHaptic("selection");
+              }}
+              className={`py-2 px-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                activeTab === "rank"
+                  ? "bg-neutral-700 text-white shadow-sm"
+                  : "opacity-65 hover:opacity-100"
+              }`}
+            >
+              <ListOrdered className="w-4 h-4" />
+              <span>{t.tabRankings}</span>
+            </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 pt-4 space-y-5">
-        {/* Top rounded segmented navbar: Tier Lists vs Rankings */}
-        <div
-          role="tablist"
-          aria-label={t.myLists}
-          className="max-w-sm mx-auto rounded-full p-1 border grid grid-cols-2 gap-1"
-          style={{
-            backgroundColor: "var(--bg-secondary)",
-            borderColor: "var(--border)",
-          }}
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "tier"}
-            onClick={() => {
-              setActiveTab("tier");
-              triggerHaptic("selection");
-            }}
-            className={`py-2 px-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
-              activeTab === "tier"
-                ? "bg-neutral-700 text-white shadow-sm"
-                : "opacity-65 hover:opacity-100"
-            }`}
-          >
-            <Layers className="w-4 h-4" />
-            <span>{t.tabTierLists}</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "rank"}
-            onClick={() => {
-              setActiveTab("rank");
-              triggerHaptic("selection");
-            }}
-            className={`py-2 px-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
-              activeTab === "rank"
-                ? "bg-neutral-700 text-white shadow-sm"
-                : "opacity-65 hover:opacity-100"
-            }`}
-          >
-            <ListOrdered className="w-4 h-4" />
-            <span>{t.tabRankings}</span>
-          </button>
-        </div>
+      <main className="max-w-5xl mx-auto px-4 pt-20 space-y-5">
 
         {/* Content */}
         {loading ? (
