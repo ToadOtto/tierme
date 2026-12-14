@@ -56,3 +56,83 @@ body {
 .pb-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
+
+/* Animated neon CSS gradient border on card hover (adapted from Mike Schultz, MIT) */
+@keyframes animatedgradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.neon-gradient-card {
+  position: relative;
+}
+
+.neon-gradient-card::before,
+.neon-gradient-card::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(
+    60deg,
+    #f79533,
+    #f37055,
+    #ef4e7b,
+    #a166ab,
+    #5073b8,
+    #1098ad,
+    #07b39b,
+    #6fba82
+  );
+  background-size: 300% 300%;
+  animation: animatedgradient 3s ease alternate infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.neon-gradient-card::before {
+  inset: -2px;
+  border-radius: 18px;
+  padding: 2px;
+  transition: opacity 200ms ease;
+  z-index: 20;
+}
+
+.neon-gradient-card::after {
+  inset: -3px;
+  border-radius: 19px;
+  padding: 4px;
+  filter: blur(10px);
+  transition: opacity 220ms ease;
+  z-index: 0;
+}
+
+.neon-gradient-card:hover::before,
+.neon-gradient-card:focus-visible::before {
+  opacity: 1;
+}
+
+.neon-gradient-card:hover::after,
+.neon-gradient-card:focus-visible::after {
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-gradient-card::before,
+  .neon-gradient-card::after {
+    animation: none !important;
+  }
+}

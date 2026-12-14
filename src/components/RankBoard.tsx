@@ -270,14 +270,12 @@ export function RankBoard({
         ref={boardRef}
         className="rounded-2xl border overflow-hidden"
         style={{
-          backgroundColor: "var(--bg-secondary)",
           borderColor: "var(--border)",
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between gap-2"
+          className="px-4 py-3 border-b flex items-center justify-between gap-2 bg-[#323232]/75 backdrop-blur-md"
           style={{
-            backgroundColor: "var(--bg-section)",
             borderColor: "var(--border)",
           }}
         >
@@ -289,61 +287,63 @@ export function RankBoard({
           </span>
         </div>
 
-        {ordered.length === 0 ? (
-          <div className="py-12 px-4 text-center space-y-3">
-            <p className="text-sm opacity-65">{t.rankEmptyHint}</p>
-            {!readOnly && (
-              <button
-                type="button"
-                onClick={onAddItem}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                {t.addItem}
-              </button>
-            )}
-          </div>
-        ) : (
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragStart={handleDragStart}
-            onDragEnd={handleDragEnd}
-            onDragCancel={() => setActiveId(null)}
-          >
-            <SortableContext
-              items={ordered.map((i) => i.id)}
-              strategy={verticalListSortingStrategy}
-            >
-              {ordered.map((item, idx) => (
-                <SortableRankRow
-                  key={item.id}
-                  item={item}
-                  index={idx}
-                  total={ordered.length}
-                  readOnly={readOnly}
-                  onMove={handleMove}
-                  onEdit={onEditItem}
-                  onDelete={onDeleteItem}
-                />
-              ))}
-            </SortableContext>
-
-            <DragOverlay>
-              {activeItem ? (
-                <div
-                  className="px-4 py-3 rounded-xl border shadow-2xl font-bold text-sm"
-                  style={{
-                    backgroundColor: "var(--bg-section)",
-                    borderColor: "var(--border)",
-                  }}
+        <div style={{ backgroundColor: "var(--bg-secondary)" }}>
+          {ordered.length === 0 ? (
+            <div className="py-12 px-4 text-center space-y-3">
+              <p className="text-sm opacity-65">{t.rankEmptyHint}</p>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={onAddItem}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 cursor-pointer"
                 >
-                  {activeItem.title}
-                </div>
-              ) : null}
-            </DragOverlay>
-          </DndContext>
-        )}
+                  <Plus className="w-4 h-4" />
+                  {t.addItem}
+                </button>
+              )}
+            </div>
+          ) : (
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragStart={handleDragStart}
+              onDragEnd={handleDragEnd}
+              onDragCancel={() => setActiveId(null)}
+            >
+              <SortableContext
+                items={ordered.map((i) => i.id)}
+                strategy={verticalListSortingStrategy}
+              >
+                {ordered.map((item, idx) => (
+                  <SortableRankRow
+                    key={item.id}
+                    item={item}
+                    index={idx}
+                    total={ordered.length}
+                    readOnly={readOnly}
+                    onMove={handleMove}
+                    onEdit={onEditItem}
+                    onDelete={onDeleteItem}
+                  />
+                ))}
+              </SortableContext>
+
+              <DragOverlay>
+                {activeItem ? (
+                  <div
+                    className="px-4 py-3 rounded-xl border shadow-2xl font-bold text-sm"
+                    style={{
+                      backgroundColor: "var(--bg-section)",
+                      borderColor: "var(--border)",
+                    }}
+                  >
+                    {activeItem.title}
+                  </div>
+                ) : null}
+              </DragOverlay>
+            </DndContext>
+          )}
+        </div>
       </div>
     </div>
   );

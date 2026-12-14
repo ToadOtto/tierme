@@ -427,15 +427,13 @@ export function TierBoard({
       ref={boardRef}
       className="rounded-2xl border overflow-hidden"
       style={{
-        backgroundColor: "var(--bg-secondary)",
         borderColor: "var(--border)",
       }}
     >
       {/* Title strip inside exportable area */}
       <div
-        className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2"
+        className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2 bg-[#323232]/75 backdrop-blur-md"
         style={{
-          backgroundColor: "var(--bg-section)",
           borderColor: "var(--border)",
         }}
       >
@@ -445,7 +443,7 @@ export function TierBoard({
         </span>
       </div>
 
-      <div>
+      <div style={{ backgroundColor: "var(--bg-secondary)" }}>
         {sortedTiers.map((tier) => (
           <TierRow
             key={tier.id}

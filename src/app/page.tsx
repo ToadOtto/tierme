@@ -220,98 +220,100 @@ export default function HomePage() {
                 <div
                   key={list.id}
                   onClick={() => router.push(`/list/${list.id}`)}
-                  className="relative group rounded-2xl border border-white/25 hover:border-white/40 overflow-hidden flex flex-col active:scale-[0.99] transition duration-200 cursor-pointer backdrop-blur-md bg-[#181818]/75"
+                  className="neon-gradient-card group relative rounded-2xl active:scale-[0.99] transition-transform duration-200 cursor-pointer"
                 >
-                  {/* Dedicated dark gray top space for title */}
-                  <div
-                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b bg-[#1b1b1b]"
-                    style={{ borderColor: "rgba(255, 255, 255, 0.18)" }}
-                  >
-                    <h2 className="font-bold text-sm sm:text-base leading-snug truncate text-white">
-                      {list.title}
-                    </h2>
-
-                    <button
-                      type="button"
-                      onClick={(e) => handleDeleteList(e, list.id)}
-                      className="p-1 -mr-1 rounded-lg text-white/80 opacity-80 hover:opacity-100 hover:text-red-300 hover:bg-white/10 transition cursor-pointer shrink-0"
-                      title={t.deleteBtn}
+                  <div className="relative z-10 rounded-2xl border border-white/25 group-hover:border-transparent overflow-hidden flex flex-col transition-colors duration-200">
+                    {/* Dedicated lighter translucent title bar */}
+                    <div
+                      className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b bg-[#323232]/75 backdrop-blur-md"
+                      style={{ borderColor: "rgba(255, 255, 255, 0.22)" }}
                     >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+                      <h2 className="font-bold text-sm sm:text-base leading-snug truncate text-white">
+                        {list.title}
+                      </h2>
 
-                  {/* Full-bleed background images (up to 4 equal-width columns) */}
-                  <div className="relative h-28 sm:h-32 w-full overflow-hidden bg-[#161616]">
-                    {photoItems.length > 0 ? (
-                      <div className="flex w-full h-full">
-                        {photoItems.map((item) => (
-                          <div
-                            key={item.id}
-                            className="flex-1 min-w-0 h-full overflow-hidden"
-                          >
-                            <img
-                              src={item.image_url!}
-                              alt={item.title}
-                              className="w-full h-full object-cover block"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    ) : fallbackItems.length > 0 ? (
-                      <div className="flex w-full h-full">
-                        {fallbackItems.map((item) => (
-                          <div
-                            key={item.id}
-                            className="flex-1 min-w-0 h-full flex items-center justify-center text-2xl"
-                            style={{
-                              backgroundColor: item.color || "#3b82f6",
-                            }}
-                          >
-                            <span className="drop-shadow-xs">
-                              {item.emoji || "⭐"}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : list.mode === "tier" ? (
-                      <div className="w-full h-full flex items-center justify-center px-4 opacity-35">
-                        <div className="w-full flex gap-1">
-                          {(list.tiers ?? []).slice(0, 5).map((tier) => (
-                            <span
-                              key={tier.id}
-                              className="h-2 flex-1 rounded-full"
-                              style={{ backgroundColor: tier.color }}
-                            />
+                      <button
+                        type="button"
+                        onClick={(e) => handleDeleteList(e, list.id)}
+                        className="p-1 -mr-1 rounded-lg text-white/80 opacity-80 hover:opacity-100 hover:text-red-300 hover:bg-white/10 transition cursor-pointer shrink-0"
+                        title={t.deleteBtn}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    {/* Full-bleed background images (up to 4 equal-width columns) */}
+                    <div className="relative h-28 sm:h-32 w-full overflow-hidden bg-[#161616]">
+                      {photoItems.length > 0 ? (
+                        <div className="flex w-full h-full">
+                          {photoItems.map((item) => (
+                            <div
+                              key={item.id}
+                              className="flex-1 min-w-0 h-full overflow-hidden"
+                            >
+                              <img
+                                src={item.image_url!}
+                                alt={item.title}
+                                className="w-full h-full object-cover block"
+                              />
+                            </div>
                           ))}
                         </div>
+                      ) : fallbackItems.length > 0 ? (
+                        <div className="flex w-full h-full">
+                          {fallbackItems.map((item) => (
+                            <div
+                              key={item.id}
+                              className="flex-1 min-w-0 h-full flex items-center justify-center text-2xl"
+                              style={{
+                                backgroundColor: item.color || "#3b82f6",
+                              }}
+                            >
+                              <span className="drop-shadow-xs">
+                                {item.emoji || "⭐"}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : list.mode === "tier" ? (
+                        <div className="w-full h-full flex items-center justify-center px-4 opacity-35">
+                          <div className="w-full flex gap-1">
+                            {(list.tiers ?? []).slice(0, 5).map((tier) => (
+                              <span
+                                key={tier.id}
+                                className="h-2 flex-1 rounded-full"
+                                style={{ backgroundColor: tier.color }}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {/* Bottom overlay metadata */}
+                      <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex items-center justify-between text-[11px] font-medium text-white/90">
+                        <span>{t.itemsCount(list.item_count ?? 0)}</span>
+                        <span className="inline-flex items-center gap-1">
+                          {list.is_public ? (
+                            <>
+                              <Globe className="w-3 h-3 text-emerald-400" />
+                              {t.publicBadge}
+                            </>
+                          ) : (
+                            <>
+                              <Lock className="w-3 h-3" />
+                              {t.privateBadge}
+                            </>
+                          )}
+                        </span>
                       </div>
-                    ) : null}
-
-                    {/* Bottom overlay metadata */}
-                    <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex items-center justify-between text-[11px] font-medium text-white/90">
-                      <span>{t.itemsCount(list.item_count ?? 0)}</span>
-                      <span className="inline-flex items-center gap-1">
-                        {list.is_public ? (
-                          <>
-                            <Globe className="w-3 h-3 text-emerald-400" />
-                            {t.publicBadge}
-                          </>
-                        ) : (
-                          <>
-                            <Lock className="w-3 h-3" />
-                            {t.privateBadge}
-                          </>
-                        )}
-                      </span>
                     </div>
-                  </div>
 
-                  {/* Subtle inner crystal bevel */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
-                  />
+                    {/* Subtle inner crystal bevel */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
+                    />
+                  </div>
                 </div>
               );
             })}

@@ -30,7 +30,7 @@ export function ItemCard({
       onClick={onClick}
       className={`${sizeClass} relative rounded-xl overflow-hidden select-none shrink-0 flex flex-col justify-end transition-transform active:scale-95 cursor-pointer group ${
         selected
-          ? "ring-2 ring-white ring-offset-2 ring-offset-neutral-900 scale-[1.03] z-10 shadow-lg"
+          ? "ring-2 ring-white ring-offset-2 ring-offset-neutral-900 scale-[1.03] z-10"
           : "ring-1 ring-white/15 hover:ring-white/35"
       }`}
       style={{
@@ -50,7 +50,7 @@ export function ItemCard({
             crossOrigin="anonymous"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-1.5 pt-4 pb-1">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-1.5 pt-4 pb-1 opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none">
             <span className="block text-[10px] sm:text-[11px] font-semibold text-white leading-tight line-clamp-2 text-center drop-shadow">
               {item.title}
             </span>
