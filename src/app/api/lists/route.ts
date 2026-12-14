@@ -31,11 +31,12 @@ export async function GET(request: Request) {
     const imageItemsByList = new Map<string, TierListPreviewItem[]>();
     const fallbackItemsByList = new Map<string, TierListPreviewItem[]>();
     const countsByList = new Map<string, number>();
+    const tierCountsByList = new Map<string, Record<string, number>>();
 
     if (listIds.length > 0) {
       const { data: items, error: itemsError } = await supabase
         .from("tier_items")
-        .select("id, list_id, title, image_url, emoji, color, position")
+        .select("id, list_id, title, image_url, emoji, color, tier_id, position")
         .in("list_id", listIds)
         .order("position", { ascending: true });
 
@@ -44,6 +45,13 @@ export async function GET(request: Request) {
       for (const item of items ?? []) {
         const lid = item.list_id as string;
         countsByList.set(lid, (countsByList.get(lid) ?? 0) + 1);
+
+        if (typeof item.tier_id === "string" && item.tier_id.trim().length > 0) {
+          const perTier = tierCountsByList.get(lid) ?? {};
+          perTier[item.tier_id] = (perTier[item.tier_id] ?? 0) + 1;
+          tierCountsByList.set(lid, perTier);
+        }
+
         const preview: TierListPreviewItem = {
           id: item.id,
           title: item.title,
@@ -75,6 +83,7 @@ export async function GET(request: Request) {
         ...l,
         item_count: countsByList.get(l.id) ?? 0,
         preview_items: imgs.length > 0 ? imgs : fallbacks,
+        tier_counts: tierCountsByList.get(l.id) ?? {},
       };
     });
 

@@ -51,6 +51,7 @@ export interface TierList {
   updated_at: string;
   item_count?: number;
   preview_items?: TierListPreviewItem[];
+  tier_counts?: Record<string, number>;
 }
 
 export interface TierListWithItems extends TierList {
@@ -188,4 +189,52 @@ export function generateSlug(length = 8): string {
     }
   }
   return result;
+}
+
+export function buildTierDistributionGradient(
+  tiers: TierDefinition[],
+  tierCounts?: Record<string, number>
+): string | null {
+  const sorted = [...tiers].sort((a, b) => a.order - b.order);
+  if (sorted.length === 0) return null;
+
+  const rawActive = sorted
+    .map((tier) => ({
+      color: tier.color,
+      count: Math.max(0, tierCounts?.[tier.id] ?? 0),
+    }))
+    .filter((entry) => entry.count > 0);
+
+  const entries =
+    rawActive.length > 0
+      ? rawActive
+      : sorted.map((tier) => ({ color: tier.color, count: 1 }));
+
+  if (entries.length === 1) {
+    const c = entries[0].color;
+    return `linear-gradient(90deg, ${c} 0%, ${c} 100%)`;
+  }
+
+  const total = entries.reduce((sum, entry) => sum + entry.count, 0);
+  const stops: string[] = [];
+  let cursor = 0;
+
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    const width = (entry.count / total) * 100;
+    const startPct = cursor;
+    const endPct = i === entries.length - 1 ? 100 : cursor + width;
+    cursor = endPct;
+
+    const blend = Math.min(width * 0.25, 8);
+    const startStop = i === 0 ? 0 : startPct + blend;
+    const endStop = i === entries.length - 1 ? 100 : endPct - blend;
+
+    stops.push(`${entry.color} ${startStop.toFixed(1)}%`);
+    if (endStop > startStop + 0.2) {
+      stops.push(`${entry.color} ${endStop.toFixed(1)}%`);
+    }
+  }
+
+  return `linear-gradient(90deg, ${stops.join(", ")})`;
 }

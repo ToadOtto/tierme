@@ -16,7 +16,11 @@ import { MenuLoader } from "@/components/MenuLoader";
 import { TelegramGate } from "@/components/TelegramGate";
 import { CreateListModal } from "@/components/CreateListModal";
 import { api } from "@/lib/api-client";
-import type { ListMode, TierList } from "@/lib/types";
+import {
+  buildTierDistributionGradient,
+  type ListMode,
+  type TierList,
+} from "@/lib/types";
 import { triggerHaptic } from "@/lib/telegram-client";
 
 export default function HomePage() {
@@ -188,20 +192,16 @@ export default function HomePage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-36 rounded-2xl border animate-pulse"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                }}
+                className="h-36 rounded-2xl border border-white/20 backdrop-blur-md bg-white/[0.06] animate-pulse"
               />
             ))}
           </div>
         ) : filteredLists.length === 0 ? (
           <div
-            className="rounded-2xl border p-8 text-center space-y-2 max-w-md mx-auto mt-8"
+            className="rounded-2xl border border-white/20 backdrop-blur-md bg-white/[0.06] p-8 text-center space-y-2 max-w-md mx-auto mt-8"
             style={{
-              backgroundColor: "var(--bg-secondary)",
-              borderColor: "var(--border)",
+              boxShadow:
+                "0 10px 30px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.22)",
             }}
           >
             <div className="text-3xl opacity-80">
@@ -219,39 +219,53 @@ export default function HomePage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {filteredLists.map((list) => {
               const photoItems = (list.preview_items ?? [])
                 .filter((i) => Boolean(i.image_url))
                 .slice(0, 4);
               const fallbackItems = (list.preview_items ?? []).slice(0, 4);
+              const titleGradient =
+                list.mode === "tier"
+                  ? buildTierDistributionGradient(
+                      list.tiers ?? [],
+                      list.tier_counts
+                    )
+                  : null;
 
               return (
                 <div
                   key={list.id}
                   onClick={() => router.push(`/list/${list.id}`)}
-                  className="group rounded-2xl border overflow-hidden flex flex-col hover:border-white/30 active:scale-[0.99] transition cursor-pointer shadow-sm"
+                  className="relative group rounded-2xl border border-white/25 hover:border-white/40 overflow-hidden flex flex-col active:scale-[0.99] transition duration-200 cursor-pointer backdrop-blur-md bg-white/[0.06]"
                   style={{
-                    backgroundColor: "var(--bg-secondary)",
-                    borderColor: "var(--border)",
+                    boxShadow:
+                      "0 10px 30px -6px rgba(0, 0, 0, 0.45), 0 0 18px -4px rgba(255, 255, 255, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 0 rgba(255, 255, 255, 0.1)",
                   }}
                 >
                   {/* Dedicated top space for title */}
                   <div
-                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b"
-                    style={{
-                      backgroundColor: "var(--bg-secondary)",
-                      borderColor: "var(--border)",
-                    }}
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b backdrop-blur-sm"
+                    style={
+                      titleGradient
+                        ? {
+                            backgroundImage: `linear-gradient(180deg, rgba(10, 13, 20, 0.36), rgba(10, 13, 20, 0.54)), ${titleGradient}`,
+                            borderColor: "rgba(255, 255, 255, 0.22)",
+                          }
+                        : {
+                            backgroundColor: "rgba(255, 255, 255, 0.08)",
+                            borderColor: "rgba(255, 255, 255, 0.18)",
+                          }
+                    }
                   >
-                    <h2 className="font-bold text-sm sm:text-base leading-snug truncate">
+                    <h2 className="font-bold text-sm sm:text-base leading-snug truncate text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
                       {list.title}
                     </h2>
 
                     <button
                       type="button"
                       onClick={(e) => handleDeleteList(e, list.id)}
-                      className="p-1 -mr-1 rounded-lg opacity-55 hover:opacity-100 hover:text-red-400 hover:bg-red-500/15 transition cursor-pointer shrink-0"
+                      className="p-1 -mr-1 rounded-lg text-white/80 opacity-80 hover:opacity-100 hover:text-red-300 hover:bg-black/25 transition cursor-pointer shrink-0"
                       title={t.deleteBtn}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -261,7 +275,7 @@ export default function HomePage() {
                   {/* Full-bleed background images (up to 4 equal-width columns) */}
                   <div
                     className="relative h-28 sm:h-32 w-full overflow-hidden"
-                    style={{ backgroundColor: "var(--bg)" }}
+                    style={{ backgroundColor: "rgba(10, 13, 20, 0.45)" }}
                   >
                     {photoItems.length > 0 ? (
                       <div className="flex w-full h-full">
@@ -326,6 +340,12 @@ export default function HomePage() {
                       </span>
                     </div>
                   </div>
+
+                  {/* Subtle inner crystal bevel */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
+                  />
                 </div>
               );
             })}

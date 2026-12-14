@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { verifyTelegramInitData } from "../src/lib/telegram-auth.ts";
 import {
   DEFAULT_TIERS,
+  buildTierDistributionGradient,
   generateSlug,
   isValidCategory,
   isValidMode,
@@ -113,4 +114,30 @@ test("types helpers validate categories, modes, slugs, and sanitize tiers", () =
   assert.equal(cleaned[0].label, "GOAT");
   assert.equal(cleaned[0].color, "#ff0000");
   assert.match(cleaned[1].color, /^#[0-9a-fA-F]{6}$/);
+});
+
+test("buildTierDistributionGradient reflects per-tier item percentages", () => {
+  // 50% S, 25% B, 25% D -> excludes empty tiers A and C
+  const grad = buildTierDistributionGradient(DEFAULT_TIERS, {
+    S: 2,
+    B: 1,
+    D: 1,
+  });
+  assert.ok(grad);
+  assert.ok(grad.includes("#ff595e 0.0%"));
+  assert.ok(grad.includes("#ffca3a"));
+  assert.ok(grad.includes("#1982c4 100.0%"));
+  assert.equal(grad.includes("#ff924c"), false);
+  assert.equal(grad.includes("#8ac926"), false);
+
+  // Single active tier -> 100% of that tier's color
+  const single = buildTierDistributionGradient(DEFAULT_TIERS, { C: 3 });
+  assert.equal(single, "linear-gradient(90deg, #8ac926 0%, #8ac926 100%)");
+
+  // Empty counts -> falls back to equal tier palette
+  const emptyFallback = buildTierDistributionGradient(DEFAULT_TIERS, {});
+  assert.ok(emptyFallback);
+  for (const tier of DEFAULT_TIERS) {
+    assert.ok(emptyFallback.includes(tier.color));
+  }
 });
