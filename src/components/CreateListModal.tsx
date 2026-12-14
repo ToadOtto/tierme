@@ -114,9 +114,6 @@ export function CreateListModal({
               >
                 <Layers className="w-5 h-5 mb-1.5 text-blue-400" />
                 <div className="font-semibold text-sm">{t.modeTier}</div>
-                <div className="text-[11px] opacity-70 leading-snug mt-0.5">
-                  {t.modeTierDesc}
-                </div>
               </button>
 
               <button
@@ -136,9 +133,6 @@ export function CreateListModal({
               >
                 <ListOrdered className="w-5 h-5 mb-1.5 text-amber-400" />
                 <div className="font-semibold text-sm">{t.modeRank}</div>
-                <div className="text-[11px] opacity-70 leading-snug mt-0.5">
-                  {t.modeRankDesc}
-                </div>
               </button>
             </div>
           </div>

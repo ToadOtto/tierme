@@ -80,7 +80,6 @@ interface TierRowProps {
   selectedItemId: string | null;
   readOnly: boolean;
   isDropTarget: boolean;
-  emptyHint: string;
   onSelectItem: (item: TierItem) => void;
 }
 
@@ -90,7 +89,6 @@ function TierRow({
   selectedItemId,
   readOnly,
   isDropTarget,
-  emptyHint,
   onSelectItem,
 }: TierRowProps) {
   const { setNodeRef, isOver } = useDroppable({
@@ -130,11 +128,6 @@ function TierRow({
             />
           ))}
         </SortableContext>
-        {items.length === 0 && !readOnly && (
-          <span className="text-xs opacity-30 select-none pl-1">
-            {emptyHint}
-          </span>
-        )}
       </div>
     </div>
   );
@@ -189,7 +182,7 @@ function UnrankedPool({
         </button>
       </div>
 
-      {items.length > 0 ? (
+      {items.length > 0 && (
         <div className="flex flex-wrap gap-2">
           <SortableContext
             items={items.map((i) => i.id)}
@@ -206,8 +199,6 @@ function UnrankedPool({
             ))}
           </SortableContext>
         </div>
-      ) : (
-        <p className="text-xs opacity-60 py-3 text-center">{t.unrankedEmpty}</p>
       )}
     </div>
   );
@@ -236,7 +227,6 @@ export function TierBoard({
   onAddItem,
   onItemsChange,
 }: TierBoardProps) {
-  const { t } = useApp();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [overContainerId, setOverContainerId] = useState<string | null>(null);
 
@@ -452,7 +442,6 @@ export function TierBoard({
             selectedItemId={selectedItemId}
             readOnly={readOnly}
             isDropTarget={overContainerId === tier.id}
-            emptyHint={t.tierEmptyHint}
             onSelectItem={handleSelectItem}
           />
         ))}
@@ -474,11 +463,8 @@ export function TierBoard({
       onDragCancel={handleDragCancel}
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4 items-start">
-        <div className="space-y-2">
+        <div>
           {boardElement}
-          <p className="text-[11px] opacity-55 px-1 sm:hidden">
-            {t.tapHintMobile}
-          </p>
         </div>
 
         <div className="lg:sticky lg:top-20">

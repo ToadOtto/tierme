@@ -289,8 +289,7 @@ export function RankBoard({
 
         <div style={{ backgroundColor: "var(--bg-secondary)" }}>
           {ordered.length === 0 ? (
-            <div className="py-12 px-4 text-center space-y-3">
-              <p className="text-sm opacity-65">{t.rankEmptyHint}</p>
+            <div className="py-10 px-4 text-center">
               {!readOnly && (
                 <button
                   type="button"

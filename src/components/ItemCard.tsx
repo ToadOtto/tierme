@@ -39,7 +39,6 @@ export function ItemCard({
         WebkitUserSelect: "none",
         WebkitTouchCallout: "none",
       }}
-      title={item.title}
     >
       {item.image_url ? (
         <>

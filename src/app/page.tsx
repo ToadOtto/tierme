@@ -202,11 +202,6 @@ export default function HomePage() {
                 ? t.emptyTierListsTitle
                 : t.emptyRankingsTitle}
             </h2>
-            <p className="text-xs sm:text-sm opacity-65 leading-relaxed">
-              {activeTab === "tier"
-                ? t.emptyTierListsDesc
-                : t.emptyRankingsDesc}
-            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
