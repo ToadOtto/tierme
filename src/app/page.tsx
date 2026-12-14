@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Globe,
@@ -35,6 +35,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<ListMode>("tier");
   const [createOpen, setCreateOpen] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   // Deep link support: https://t.me/<bot>?startapp=<slug>
   useEffect(() => {
@@ -73,6 +74,49 @@ export default function HomePage() {
   const filteredLists = useMemo(() => {
     return lists.filter((l) => l.mode === activeTab);
   }, [lists, activeTab]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none), (pointer: coarse)");
+    let rafId = 0;
+
+    const updateMobileNeonMask = () => {
+      rafId = 0;
+      const grid = gridRef.current;
+      if (!grid || !mq.matches) return;
+
+      const cards = Array.from(
+        grid.querySelectorAll<HTMLElement>(".neon-gradient-card")
+      );
+      if (cards.length === 0) return;
+
+      const centerY = window.innerHeight * 0.5;
+      const tops = cards.map((el) => el.getBoundingClientRect().top);
+
+      cards.forEach((el, idx) => {
+        el.style.setProperty(
+          "--neon-band-y",
+          `${(centerY - tops[idx]).toFixed(1)}px`
+        );
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateMobileNeonMask);
+    };
+
+    updateMobileNeonMask();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    mq.addEventListener?.("change", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      mq.removeEventListener?.("change", scheduleUpdate);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [filteredLists.length, activeTab, loading]);
 
   const handleCreateList = async (data: {
     title: string;
@@ -204,7 +248,10 @@ export default function HomePage() {
             </h2>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+          >
             {filteredLists.map((list) => {
               const photoItems = (list.preview_items ?? [])
                 .filter((i) => Boolean(i.image_url))
@@ -217,7 +264,11 @@ export default function HomePage() {
                   onClick={() => router.push(`/list/${list.id}`)}
                   className="neon-gradient-card group relative rounded-2xl active:scale-[0.99] transition-transform duration-200 cursor-pointer"
                 >
-                  <div className="relative z-10 rounded-2xl border border-white/25 group-hover:border-transparent overflow-hidden flex flex-col transition-colors duration-200">
+                  <div aria-hidden="true" className="neon-mobile-glow-mask">
+                    <div className="neon-mobile-glow-ring" />
+                  </div>
+
+                  <div className="neon-gradient-card-inner relative z-10 rounded-2xl border border-white/25 overflow-hidden flex flex-col transition-colors duration-200">
                     {/* Dedicated lighter translucent title bar */}
                     <div
                       className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b bg-[#323232]/75 backdrop-blur-md"
@@ -308,6 +359,10 @@ export default function HomePage() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
                     />
+                  </div>
+
+                  <div aria-hidden="true" className="neon-mobile-border-mask">
+                    <div className="neon-mobile-border-ring" />
                   </div>
                 </div>
               );

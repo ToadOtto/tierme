@@ -75,9 +75,9 @@ body {
 }
 
 .neon-gradient-card::before,
-.neon-gradient-card::after {
-  content: "";
-  position: absolute;
+.neon-gradient-card::after,
+.neon-mobile-border-ring,
+.neon-mobile-glow-ring {
   background: linear-gradient(
     60deg,
     #f79533,
@@ -99,8 +99,14 @@ body {
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  opacity: 0;
   pointer-events: none;
+}
+
+.neon-gradient-card::before,
+.neon-gradient-card::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
 }
 
 .neon-gradient-card::before {
@@ -120,19 +126,86 @@ body {
   z-index: 0;
 }
 
-.neon-gradient-card:hover::before,
-.neon-gradient-card:focus-visible::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .neon-gradient-card:hover::before,
+  .neon-gradient-card:focus-visible::before {
+    opacity: 1;
+  }
+
+  .neon-gradient-card:hover::after,
+  .neon-gradient-card:focus-visible::after {
+    opacity: 0.75;
+  }
+
+  .neon-gradient-card:hover .neon-gradient-card-inner,
+  .neon-gradient-card:focus-visible .neon-gradient-card-inner {
+    border-color: transparent;
+  }
 }
 
-.neon-gradient-card:hover::after,
-.neon-gradient-card:focus-visible::after {
-  opacity: 0.75;
+.neon-mobile-border-mask,
+.neon-mobile-glow-mask {
+  display: none;
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--neon-band-y, -9999px) + 16px - 18vh),
+    #000 calc(var(--neon-band-y, -9999px) + 16px - 7vh),
+    #000 calc(var(--neon-band-y, -9999px) + 16px + 7vh),
+    transparent calc(var(--neon-band-y, -9999px) + 16px + 18vh)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--neon-band-y, -9999px) + 16px - 18vh),
+    #000 calc(var(--neon-band-y, -9999px) + 16px - 7vh),
+    #000 calc(var(--neon-band-y, -9999px) + 16px + 7vh),
+    transparent calc(var(--neon-band-y, -9999px) + 16px + 18vh)
+  );
+}
+
+.neon-mobile-border-mask {
+  z-index: 20;
+}
+
+.neon-mobile-glow-mask {
+  z-index: 0;
+}
+
+.neon-mobile-border-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 18px;
+  padding: 2px;
+}
+
+.neon-mobile-glow-ring {
+  position: absolute;
+  inset: 13px;
+  border-radius: 19px;
+  padding: 4px;
+  filter: blur(10px);
+  opacity: 0.78;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .neon-gradient-card::before,
+  .neon-gradient-card::after {
+    display: none;
+  }
+
+  .neon-mobile-border-mask,
+  .neon-mobile-glow-mask {
+    display: block;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .neon-gradient-card::before,
-  .neon-gradient-card::after {
+  .neon-gradient-card::after,
+  .neon-mobile-border-ring,
+  .neon-mobile-glow-ring {
     animation: none !important;
   }
 }
