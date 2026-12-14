@@ -91,7 +91,7 @@ const FRAGMENT_SHADER = `
     float lum = mix(0.88, 1.04, clamp(0.5 - s2 * 0.38, 0.0, 1.0));
 
     vec3 brightRgb = mix(col * lum, vec3(0.99, 0.98, 1.0), 0.12);
-    vec3 darkRgb = col * lum * 0.28 + vec3(0.015, 0.018, 0.03);
+    vec3 darkRgb = col * lum * 0.26 + vec3(0.01, 0.01, 0.01);
     vec3 rgb = mix(brightRgb, darkRgb, uDarkened);
 
     gl_FragColor = vec4(clamp(rgb, 0.0, 1.0), 1.0);

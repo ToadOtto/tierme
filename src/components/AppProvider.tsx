@@ -166,7 +166,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 ? "bg-red-600/95 text-white border-red-400/40"
                 : toast.tone === "success"
                   ? "bg-emerald-600/95 text-white border-emerald-400/40"
-                  : "bg-slate-800/95 text-white border-slate-600/50"
+                  : "bg-neutral-900/95 text-white border-white/15"
             }`}
           >
             {toast.text}

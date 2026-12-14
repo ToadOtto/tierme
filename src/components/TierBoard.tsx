@@ -425,7 +425,7 @@ export function TierBoard({
   const boardElement = (
     <div
       ref={boardRef}
-      className="rounded-2xl border overflow-hidden shadow-lg"
+      className="rounded-2xl border overflow-hidden"
       style={{
         backgroundColor: "var(--bg-secondary)",
         borderColor: "var(--border)",

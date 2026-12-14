@@ -110,7 +110,7 @@ function SortableRankRow({
       {/* Thumbnail */}
       <div
         className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center ring-1 ring-white/15"
-        style={{ backgroundColor: item.image_url ? "#111827" : item.color || "#3b82f6" }}
+        style={{ backgroundColor: item.image_url ? "#000000" : item.color || "#3b82f6" }}
       >
         {item.image_url ? (
           <img
@@ -268,7 +268,7 @@ export function RankBoard({
 
       <div
         ref={boardRef}
-        className="rounded-2xl border overflow-hidden shadow-lg"
+        className="rounded-2xl border overflow-hidden"
         style={{
           backgroundColor: "var(--bg-secondary)",
           borderColor: "var(--border)",

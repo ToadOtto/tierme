@@ -85,7 +85,7 @@ export function ShareExportModal({
       const dataUrl = await toPng(node, {
         cacheBust: true,
         pixelRatio: 2,
-        backgroundColor: "#0e1117",
+        backgroundColor: "#000000",
       });
       const link = document.createElement("a");
       const safeName = title
@@ -149,7 +149,7 @@ export function ShareExportModal({
             role="switch"
             aria-checked={isPublic}
             className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
-              isPublic ? "bg-blue-500" : "bg-slate-600"
+              isPublic ? "bg-blue-500" : "bg-neutral-700"
             }`}
           >
             <div
