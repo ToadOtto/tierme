@@ -67,7 +67,7 @@ export default function SharedListPage() {
       const dataUrl = await toPng(boardRef.current, {
         cacheBust: true,
         pixelRatio: 2,
-        backgroundColor: "#000000",
+        backgroundColor: "#161616",
       });
       const link = document.createElement("a");
       link.download = `tierme-${list.slug}.png`;

@@ -30,11 +30,11 @@ export function ItemCard({
       onClick={onClick}
       className={`${sizeClass} relative rounded-xl overflow-hidden select-none shrink-0 flex flex-col justify-end transition-transform active:scale-95 cursor-pointer group ${
         selected
-          ? "ring-2 ring-white ring-offset-2 ring-offset-black scale-[1.03] z-10 shadow-lg"
+          ? "ring-2 ring-white ring-offset-2 ring-offset-neutral-900 scale-[1.03] z-10 shadow-lg"
           : "ring-1 ring-white/15 hover:ring-white/35"
       }`}
       style={{
-        backgroundColor: item.image_url ? "#000000" : bgColor,
+        backgroundColor: item.image_url ? "#1a1a1a" : bgColor,
         touchAction: dragHandleProps ? "none" : "manipulation",
         WebkitUserSelect: "none",
         WebkitTouchCallout: "none",

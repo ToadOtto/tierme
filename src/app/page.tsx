@@ -188,12 +188,12 @@ export default function HomePage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-36 rounded-2xl border border-white/20 backdrop-blur-md bg-black/60 animate-pulse"
+                className="h-36 rounded-2xl border border-white/20 backdrop-blur-md bg-[#1c1c1c]/70 animate-pulse"
               />
             ))}
           </div>
         ) : filteredLists.length === 0 ? (
-          <div className="rounded-2xl border border-white/20 backdrop-blur-md bg-black/75 p-8 text-center space-y-2 max-w-md mx-auto mt-8">
+          <div className="rounded-2xl border border-white/20 backdrop-blur-md bg-[#1c1c1c]/80 p-8 text-center space-y-2 max-w-md mx-auto mt-8">
             <div className="text-3xl opacity-80">
               {activeTab === "tier" ? "🗂️" : "🏆"}
             </div>
@@ -220,11 +220,11 @@ export default function HomePage() {
                 <div
                   key={list.id}
                   onClick={() => router.push(`/list/${list.id}`)}
-                  className="relative group rounded-2xl border border-white/25 hover:border-white/40 overflow-hidden flex flex-col active:scale-[0.99] transition duration-200 cursor-pointer backdrop-blur-md bg-black/65"
+                  className="relative group rounded-2xl border border-white/25 hover:border-white/40 overflow-hidden flex flex-col active:scale-[0.99] transition duration-200 cursor-pointer backdrop-blur-md bg-[#181818]/75"
                 >
-                  {/* Dedicated black top space for title */}
+                  {/* Dedicated dark gray top space for title */}
                   <div
-                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b bg-black"
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b bg-[#1b1b1b]"
                     style={{ borderColor: "rgba(255, 255, 255, 0.18)" }}
                   >
                     <h2 className="font-bold text-sm sm:text-base leading-snug truncate text-white">
@@ -242,7 +242,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Full-bleed background images (up to 4 equal-width columns) */}
-                  <div className="relative h-28 sm:h-32 w-full overflow-hidden bg-black">
+                  <div className="relative h-28 sm:h-32 w-full overflow-hidden bg-[#161616]">
                     {photoItems.length > 0 ? (
                       <div className="flex w-full h-full">
                         {photoItems.map((item) => (

@@ -174,7 +174,7 @@ export function ItemModal({
             <div
               className="w-20 h-20 rounded-xl overflow-hidden shrink-0 flex flex-col items-center justify-center text-center relative border"
               style={{
-                backgroundColor: imageUrl ? "#000000" : color,
+                backgroundColor: imageUrl ? "#1a1a1a" : color,
                 borderColor: "var(--border)",
               }}
             >
@@ -308,7 +308,7 @@ export function ItemModal({
                       onClick={() => setColor(c)}
                       className={`w-7 h-7 rounded-full cursor-pointer transition ${
                         color === c
-                          ? "ring-2 ring-white ring-offset-2 ring-offset-black scale-110"
+                          ? "ring-2 ring-white ring-offset-2 ring-offset-neutral-900 scale-110"
                           : "opacity-80 hover:opacity-100"
                       }`}
                       style={{ backgroundColor: c }}
