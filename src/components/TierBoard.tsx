@@ -1,16 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   DndContext,
   DragOverlay,
   PointerSensor,
-  TouchSensor,
-  closestCenter,
+  closestCorners,
+  pointerWithin,
+  rectIntersection,
   useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
+  type DragOverEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
 import {
@@ -76,6 +79,7 @@ interface TierRowProps {
   items: TierItem[];
   selectedItemId: string | null;
   readOnly: boolean;
+  isDropTarget: boolean;
   emptyHint: string;
   onSelectItem: (item: TierItem) => void;
 }
@@ -85,6 +89,7 @@ function TierRow({
   items,
   selectedItemId,
   readOnly,
+  isDropTarget,
   emptyHint,
   onSelectItem,
 }: TierRowProps) {
@@ -93,10 +98,13 @@ function TierRow({
     disabled: readOnly,
   });
 
+  const highlighted = !readOnly && (isOver || isDropTarget);
+
   return (
     <div
+      ref={setNodeRef}
       className={`flex items-stretch border-b last:border-b-0 transition-colors ${
-        isOver ? "bg-blue-500/15" : ""
+        highlighted ? "bg-blue-500/15 ring-1 ring-inset ring-blue-400/50" : ""
       }`}
       style={{ borderColor: "var(--border)" }}
     >
@@ -107,10 +115,7 @@ function TierRow({
         {tier.label}
       </div>
 
-      <div
-        ref={setNodeRef}
-        className="flex-1 min-h-[88px] sm:min-h-[100px] p-2 flex flex-wrap items-center gap-2 content-start"
-      >
+      <div className="flex-1 min-h-[88px] sm:min-h-[100px] p-2 flex flex-wrap items-center gap-2 content-start">
         <SortableContext
           items={items.map((i) => i.id)}
           strategy={rectSortingStrategy}
@@ -138,6 +143,7 @@ function TierRow({
 interface PoolDropzoneProps {
   items: TierItem[];
   selectedItemId: string | null;
+  isDropTarget: boolean;
   onSelectItem: (item: TierItem) => void;
   onAddItem: () => void;
 }
@@ -145,17 +151,20 @@ interface PoolDropzoneProps {
 function UnrankedPool({
   items,
   selectedItemId,
+  isDropTarget,
   onSelectItem,
   onAddItem,
 }: PoolDropzoneProps) {
   const { t } = useApp();
   const { setNodeRef, isOver } = useDroppable({ id: POOL_CONTAINER_ID });
 
+  const highlighted = isOver || isDropTarget;
+
   return (
     <div
       ref={setNodeRef}
       className={`rounded-2xl border p-3.5 transition-colors ${
-        isOver ? "ring-2 ring-blue-500 bg-blue-500/10" : ""
+        highlighted ? "ring-2 ring-blue-500 bg-blue-500/10" : ""
       }`}
       style={{
         backgroundColor: "var(--bg-secondary)",
@@ -229,13 +238,11 @@ export function TierBoard({
 }: TierBoardProps) {
   const { t } = useApp();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [overContainerId, setOverContainerId] = useState<string | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
-      activationConstraint: { distance: 6 },
-    }),
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 220, tolerance: 6 },
+      activationConstraint: { distance: 8 },
     })
   );
 
@@ -272,22 +279,84 @@ export function TierBoard({
     [items, activeId]
   );
 
-  const findContainerOf = (id: string): string | null => {
-    if (id === POOL_CONTAINER_ID || tierIdsSet.has(id)) return id;
-    const found = items.find((i) => i.id === id);
-    if (!found) return null;
-    return found.tier_id && tierIdsSet.has(found.tier_id)
-      ? found.tier_id
-      : POOL_CONTAINER_ID;
-  };
+  const findContainerOf = useCallback(
+    (id: string): string | null => {
+      if (id === POOL_CONTAINER_ID || tierIdsSet.has(id)) return id;
+      const found = items.find((i) => i.id === id);
+      if (!found) return null;
+      return found.tier_id && tierIdsSet.has(found.tier_id)
+        ? found.tier_id
+        : POOL_CONTAINER_ID;
+    },
+    [items, tierIdsSet]
+  );
+
+  const collisionDetection = useCallback<CollisionDetection>(
+    (args) => {
+      const isContainer = (id: string) =>
+        id === POOL_CONTAINER_ID || tierIdsSet.has(id);
+
+      const pickPreferred = (
+        collisions: ReturnType<CollisionDetection>
+      ) => {
+        if (collisions.length === 0) return [];
+        const nonActive = collisions.filter(
+          (c) => String(c.id) !== String(args.active.id)
+        );
+        const candidates = nonActive.length > 0 ? nonActive : collisions;
+        const itemHit = candidates.find((c) => !isContainer(String(c.id)));
+        if (itemHit) return [itemHit];
+        const containerHit = candidates.find((c) => isContainer(String(c.id)));
+        return containerHit ? [containerHit] : [candidates[0]];
+      };
+
+      const pointerHits = pointerWithin(args);
+      if (pointerHits.length > 0) {
+        return pickPreferred(pointerHits);
+      }
+
+      const rectHits = rectIntersection(args);
+      if (rectHits.length > 0) {
+        return pickPreferred(rectHits);
+      }
+
+      const cornerHits = closestCorners(args);
+      const nonActiveCorners = cornerHits.filter(
+        (c) => String(c.id) !== String(args.active.id)
+      );
+      return nonActiveCorners.length > 0 ? [nonActiveCorners[0]] : cornerHits;
+    },
+    [tierIdsSet]
+  );
+
+  const handleSelectItem = useCallback(
+    (item: TierItem) => {
+      if (activeId !== null) return;
+      onSelectItem?.(item);
+    },
+    [activeId, onSelectItem]
+  );
 
   const handleDragStart = (event: DragStartEvent) => {
-    setActiveId(String(event.active.id));
+    const id = String(event.active.id);
+    setActiveId(id);
+    setOverContainerId(findContainerOf(id));
     triggerHaptic("light");
+  };
+
+  const handleDragOver = (event: DragOverEvent) => {
+    const { over } = event;
+    setOverContainerId(over ? findContainerOf(String(over.id)) : null);
+  };
+
+  const handleDragCancel = () => {
+    setActiveId(null);
+    setOverContainerId(null);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
     setActiveId(null);
+    setOverContainerId(null);
     if (readOnly || !onItemsChange) return;
 
     const { active, over } = event;
@@ -299,6 +368,10 @@ export function TierBoard({
     const sourceContainer = findContainerOf(draggedId);
     const targetContainer = findContainerOf(overId);
     if (!sourceContainer || !targetContainer) return;
+
+    if (sourceContainer === targetContainer && overId === sourceContainer) {
+      return;
+    }
 
     const sourceList = [...(itemsByContainer.get(sourceContainer) ?? [])];
     const targetList =
@@ -380,8 +453,9 @@ export function TierBoard({
             items={itemsByContainer.get(tier.id) ?? []}
             selectedItemId={selectedItemId}
             readOnly={readOnly}
+            isDropTarget={overContainerId === tier.id}
             emptyHint={t.tierEmptyHint}
-            onSelectItem={(item) => onSelectItem?.(item)}
+            onSelectItem={handleSelectItem}
           />
         ))}
       </div>
@@ -395,9 +469,11 @@ export function TierBoard({
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCenter}
+      collisionDetection={collisionDetection}
       onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4 items-start">
         <div className="space-y-2">
@@ -411,7 +487,8 @@ export function TierBoard({
           <UnrankedPool
             items={poolItems}
             selectedItemId={selectedItemId}
-            onSelectItem={(item) => onSelectItem?.(item)}
+            isDropTarget={overContainerId === POOL_CONTAINER_ID}
+            onSelectItem={handleSelectItem}
             onAddItem={() => onAddItem?.()}
           />
         </div>

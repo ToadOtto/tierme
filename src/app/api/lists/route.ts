@@ -28,7 +28,8 @@ export async function GET(request: Request) {
     if (error) throw new Error(error.message);
 
     const listIds = (lists ?? []).map((l) => l.id as string);
-    const itemsByList = new Map<string, TierListPreviewItem[]>();
+    const imageItemsByList = new Map<string, TierListPreviewItem[]>();
+    const fallbackItemsByList = new Map<string, TierListPreviewItem[]>();
     const countsByList = new Map<string, number>();
 
     if (listIds.length > 0) {
@@ -43,25 +44,39 @@ export async function GET(request: Request) {
       for (const item of items ?? []) {
         const lid = item.list_id as string;
         countsByList.set(lid, (countsByList.get(lid) ?? 0) + 1);
-        const existing = itemsByList.get(lid) ?? [];
-        if (existing.length < 4) {
-          existing.push({
-            id: item.id,
-            title: item.title,
-            image_url: item.image_url,
-            emoji: item.emoji,
-            color: item.color,
-          });
-          itemsByList.set(lid, existing);
+        const preview: TierListPreviewItem = {
+          id: item.id,
+          title: item.title,
+          image_url: item.image_url,
+          emoji: item.emoji,
+          color: item.color,
+        };
+
+        if (typeof item.image_url === "string" && item.image_url.trim().length > 0) {
+          const imgs = imageItemsByList.get(lid) ?? [];
+          if (imgs.length < 4) {
+            imgs.push(preview);
+            imageItemsByList.set(lid, imgs);
+          }
+        } else {
+          const fallbacks = fallbackItemsByList.get(lid) ?? [];
+          if (fallbacks.length < 4) {
+            fallbacks.push(preview);
+            fallbackItemsByList.set(lid, fallbacks);
+          }
         }
       }
     }
 
-    const enriched = (lists ?? []).map((l) => ({
-      ...l,
-      item_count: countsByList.get(l.id) ?? 0,
-      preview_items: itemsByList.get(l.id) ?? [],
-    }));
+    const enriched = (lists ?? []).map((l) => {
+      const imgs = imageItemsByList.get(l.id) ?? [];
+      const fallbacks = fallbackItemsByList.get(l.id) ?? [];
+      return {
+        ...l,
+        item_count: countsByList.get(l.id) ?? 0,
+        preview_items: imgs.length > 0 ? imgs : fallbacks,
+      };
+    });
 
     return NextResponse.json({ lists: enriched, user });
   } catch (err) {

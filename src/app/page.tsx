@@ -242,93 +242,115 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {filteredLists.map((list) => (
-              <div
-                key={list.id}
-                onClick={() => router.push(`/list/${list.id}`)}
-                className="group rounded-2xl border p-4 flex flex-col justify-between gap-3 hover:border-white/30 active:scale-[0.99] transition cursor-pointer shadow-sm"
-                style={{
-                  backgroundColor: "var(--bg-secondary)",
-                  borderColor: "var(--border)",
-                }}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-bold text-base leading-snug line-clamp-2 pt-0.5">
-                    {list.title}
-                  </h2>
+            {filteredLists.map((list) => {
+              const photoItems = (list.preview_items ?? [])
+                .filter((i) => Boolean(i.image_url))
+                .slice(0, 4);
+              const fallbackItems = (list.preview_items ?? []).slice(0, 4);
 
-                  <button
-                    type="button"
-                    onClick={(e) => handleDeleteList(e, list.id)}
-                    className="p-1.5 -mr-1 -mt-1 rounded-lg opacity-50 hover:opacity-100 hover:text-red-400 hover:bg-red-500/15 transition cursor-pointer shrink-0"
-                    title={t.deleteBtn}
+              return (
+                <div
+                  key={list.id}
+                  onClick={() => router.push(`/list/${list.id}`)}
+                  className="group rounded-2xl border overflow-hidden flex flex-col hover:border-white/30 active:scale-[0.99] transition cursor-pointer shadow-sm"
+                  style={{
+                    backgroundColor: "var(--bg-secondary)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  {/* Dedicated top space for title */}
+                  <div
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b"
+                    style={{
+                      backgroundColor: "var(--bg-secondary)",
+                      borderColor: "var(--border)",
+                    }}
                   >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
+                    <h2 className="font-bold text-sm sm:text-base leading-snug truncate">
+                      {list.title}
+                    </h2>
 
-                {/* Mini preview strip */}
-                <div className="space-y-2.5">
-                  {list.preview_items && list.preview_items.length > 0 ? (
-                    <div className="flex items-center gap-1.5">
-                      {list.preview_items.map((item) => (
-                        <div
-                          key={item.id}
-                          className="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center text-sm shrink-0 ring-1 ring-white/15"
-                          style={{
-                            backgroundColor: item.image_url
-                              ? "#111827"
-                              : item.color || "#3b82f6",
-                          }}
-                        >
-                          {item.image_url ? (
+                    <button
+                      type="button"
+                      onClick={(e) => handleDeleteList(e, list.id)}
+                      className="p-1 -mr-1 rounded-lg opacity-55 hover:opacity-100 hover:text-red-400 hover:bg-red-500/15 transition cursor-pointer shrink-0"
+                      title={t.deleteBtn}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Full-bleed background images (up to 4 equal-width columns) */}
+                  <div
+                    className="relative h-28 sm:h-32 w-full overflow-hidden"
+                    style={{ backgroundColor: "var(--bg)" }}
+                  >
+                    {photoItems.length > 0 ? (
+                      <div className="flex w-full h-full">
+                        {photoItems.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex-1 min-w-0 h-full overflow-hidden"
+                          >
                             <img
-                              src={item.image_url}
+                              src={item.image_url!}
                               alt={item.title}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-cover block"
                             />
-                          ) : (
-                            <span>{item.emoji || "⭐"}</span>
-                          )}
+                          </div>
+                        ))}
+                      </div>
+                    ) : fallbackItems.length > 0 ? (
+                      <div className="flex w-full h-full">
+                        {fallbackItems.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex-1 min-w-0 h-full flex items-center justify-center text-2xl"
+                            style={{
+                              backgroundColor: item.color || "#3b82f6",
+                            }}
+                          >
+                            <span className="drop-shadow-xs">
+                              {item.emoji || "⭐"}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : list.mode === "tier" ? (
+                      <div className="w-full h-full flex items-center justify-center px-4 opacity-35">
+                        <div className="w-full flex gap-1">
+                          {(list.tiers ?? []).slice(0, 5).map((tier) => (
+                            <span
+                              key={tier.id}
+                              className="h-2 flex-1 rounded-full"
+                              style={{ backgroundColor: tier.color }}
+                            />
+                          ))}
                         </div>
-                      ))}
-                      {(list.item_count ?? 0) > 4 && (
-                        <span className="text-xs opacity-60 font-semibold pl-1">
-                          +{(list.item_count ?? 0) - 4}
-                        </span>
-                      )}
-                    </div>
-                  ) : list.mode === "tier" ? (
-                    <div className="flex gap-1">
-                      {(list.tiers ?? []).slice(0, 5).map((tier) => (
-                        <span
-                          key={tier.id}
-                          className="h-2 flex-1 rounded-full opacity-80"
-                          style={{ backgroundColor: tier.color }}
-                        />
-                      ))}
-                    </div>
-                  ) : null}
+                      </div>
+                    ) : null}
 
-                  <div className="flex items-center justify-between text-[11px] opacity-65 pt-0.5">
-                    <span>{t.itemsCount(list.item_count ?? 0)}</span>
-                    <span className="inline-flex items-center gap-1">
-                      {list.is_public ? (
-                        <>
-                          <Globe className="w-3 h-3 text-emerald-400" />
-                          {t.publicBadge}
-                        </>
-                      ) : (
-                        <>
-                          <Lock className="w-3 h-3" />
-                          {t.privateBadge}
-                        </>
-                      )}
-                    </span>
+                    {/* Bottom overlay metadata */}
+                    <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex items-center justify-between text-[11px] font-medium text-white/90">
+                      <span>{t.itemsCount(list.item_count ?? 0)}</span>
+                      <span className="inline-flex items-center gap-1">
+                        {list.is_public ? (
+                          <>
+                            <Globe className="w-3 h-3 text-emerald-400" />
+                            {t.publicBadge}
+                          </>
+                        ) : (
+                          <>
+                            <Lock className="w-3 h-3" />
+                            {t.privateBadge}
+                          </>
+                        )}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>

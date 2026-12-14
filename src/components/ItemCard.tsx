@@ -35,7 +35,9 @@ export function ItemCard({
       }`}
       style={{
         backgroundColor: item.image_url ? "#111827" : bgColor,
-        touchAction: "manipulation",
+        touchAction: dragHandleProps ? "none" : "manipulation",
+        WebkitUserSelect: "none",
+        WebkitTouchCallout: "none",
       }}
       title={item.title}
     >
@@ -46,7 +48,7 @@ export function ItemCard({
             alt={item.title}
             draggable={false}
             crossOrigin="anonymous"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-1.5 pt-4 pb-1">
             <span className="block text-[10px] sm:text-[11px] font-semibold text-white leading-tight line-clamp-2 text-center drop-shadow">
