@@ -7,6 +7,7 @@ import { toPng } from "html-to-image";
 import { useApp } from "@/components/AppProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { MenuLoader } from "@/components/MenuLoader";
 import { TierBoard } from "@/components/TierBoard";
 import { RankBoard } from "@/components/RankBoard";
 import { api } from "@/lib/api-client";
@@ -15,7 +16,7 @@ import type { TierListWithItems } from "@/lib/types";
 export default function SharedListPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
-  const { t, showToast } = useApp();
+  const { t, hasBooted, markBooted, showToast } = useApp();
 
   const [list, setList] = useState<TierListWithItems | null>(null);
   const [loading, setLoading] = useState(true);
@@ -53,6 +54,12 @@ export default function SharedListPage() {
     };
   }, [slug]);
 
+  useEffect(() => {
+    if (!loading) {
+      markBooted();
+    }
+  }, [loading, markBooted]);
+
   const handleExportPng = async () => {
     if (!boardRef.current || !list) return;
     setExporting(true);
@@ -75,7 +82,7 @@ export default function SharedListPage() {
   };
 
   if (loading) {
-    return <LoadingScreen />;
+    return hasBooted ? <MenuLoader /> : <LoadingScreen />;
   }
 
   if (notFound || !list) {

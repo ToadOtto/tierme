@@ -1,5 +1,5 @@
-import { LoadingScreen } from "@/components/LoadingScreen";
+import { MenuLoader } from "@/components/MenuLoader";
 
 export default function Loading() {
-  return <LoadingScreen />;
+  return <MenuLoader />;
 }

@@ -17,6 +17,7 @@ const FRAGMENT_SHADER = `
   uniform vec2 iResolution;
   uniform float iGlobalTime;
   uniform float uDarkened;
+  uniform float uScroll;
 
   vec3 permute(vec3 x) {
     return mod(((x * 34.0) + 1.0) * x, 289.0);
@@ -78,13 +79,14 @@ const FRAGMENT_SHADER = `
 
   void main(void) {
     vec2 uv = gl_FragCoord.xy / iResolution.xy;
-    float xnoise = snoise(vec2(uv.x, iGlobalTime / 5.0 + 17.3));
-    float ynoise = snoise(vec2(uv.y, iGlobalTime / 5.0 + 41.7));
+    vec2 scrolledUv = vec2(uv.x, uv.y - uScroll * 0.65);
+    float xnoise = snoise(vec2(scrolledUv.x, iGlobalTime / 5.0 + 17.3));
+    float ynoise = snoise(vec2(scrolledUv.y, iGlobalTime / 5.0 + 41.7));
     vec2 t = vec2(xnoise, ynoise);
-    float s1 = snoise(uv + t / 2.0 + snoise(uv + snoise(uv + t / 3.0) / 5.0));
-    float s2 = snoise(uv + snoise(uv + s1) / 7.0);
+    float s1 = snoise(scrolledUv + t / 2.0 + snoise(scrolledUv + snoise(scrolledUv + t / 3.0) / 5.0));
+    float s2 = snoise(scrolledUv + snoise(scrolledUv + s1) / 7.0);
 
-    float phase = fract((1.0 - uv.y) * 0.55 + s1 * 0.45 + 0.15);
+    float phase = fract((1.0 - uv.y) * 0.55 + uScroll * 0.35 + s1 * 0.45 + 0.15);
     vec3 col = samplePastelTierPalette(phase);
     float lum = mix(0.88, 1.04, clamp(0.5 - s2 * 0.38, 0.0, 1.0));
 
@@ -114,11 +116,13 @@ function compileShader(
 
 interface LiquidRainbowCanvasProps {
   darkened?: boolean;
+  scrollReactive?: boolean;
   className?: string;
 }
 
 export function LiquidRainbowCanvas({
   darkened = false,
+  scrollReactive = false,
   className = "",
 }: LiquidRainbowCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -178,7 +182,18 @@ export function LiquidRainbowCanvas({
     const resLoc = gl.getUniformLocation(program, "iResolution");
     const timeLoc = gl.getUniformLocation(program, "iGlobalTime");
     const darkenedLoc = gl.getUniformLocation(program, "uDarkened");
+    const scrollLoc = gl.getUniformLocation(program, "uScroll");
     if (darkenedLoc) gl.uniform1f(darkenedLoc, darkened ? 1.0 : 0.0);
+
+    const readNormalizedScroll = () => {
+      if (!scrollReactive) return 0;
+      const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      return y / Math.max(window.innerHeight, 1);
+    };
+
+    let targetScroll = readNormalizedScroll();
+    let currentScroll = targetScroll;
+    if (scrollLoc) gl.uniform1f(scrollLoc, currentScroll);
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, darkened ? 1.5 : 2);
@@ -199,6 +214,19 @@ export function LiquidRainbowCanvas({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const handleScroll = () => {
+      targetScroll = readNormalizedScroll();
+      if (reducedMotion && scrollLoc) {
+        currentScroll = targetScroll;
+        gl.uniform1f(scrollLoc, currentScroll);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+    };
+
+    if (scrollReactive) {
+      window.addEventListener("scroll", handleScroll, { passive: true });
+    }
+
     const startTime = performance.now();
     let rafId = 0;
 
@@ -208,6 +236,10 @@ export function LiquidRainbowCanvas({
     } else {
       const render = (now: number) => {
         if (timeLoc) gl.uniform1f(timeLoc, (now - startTime) * 0.001);
+        if (scrollReactive) {
+          currentScroll += (targetScroll - currentScroll) * 0.14;
+          if (scrollLoc) gl.uniform1f(scrollLoc, currentScroll);
+        }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         rafId = window.requestAnimationFrame(render);
       };
@@ -217,10 +249,13 @@ export function LiquidRainbowCanvas({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      if (scrollReactive) {
+        window.removeEventListener("scroll", handleScroll);
+      }
       if (buffer) gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [darkened]);
+  }, [darkened, scrollReactive]);
 
   const fallbackBackground = darkened
     ? "linear-gradient(180deg, #2b1d21 0%, #2c231c 17%, #2b291e 33%, #1c2920 50%, #1c242e 67%, #1e1f2d 83%, #2a1e2c 100%)"

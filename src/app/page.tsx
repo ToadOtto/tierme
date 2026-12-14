@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { MenuLoader } from "@/components/MenuLoader";
 import { TelegramGate } from "@/components/TelegramGate";
 import { CreateListModal } from "@/components/CreateListModal";
 import { api } from "@/lib/api-client";
@@ -25,6 +26,8 @@ export default function HomePage() {
     isReady,
     isAuthorized,
     startParam,
+    hasBooted,
+    markBooted,
     showToast,
   } = useApp();
 
@@ -60,6 +63,12 @@ export default function HomePage() {
       loadLists();
     }
   }, [isReady, isAuthorized, loadLists]);
+
+  useEffect(() => {
+    if (isReady && (!isAuthorized || !loading)) {
+      markBooted();
+    }
+  }, [isReady, isAuthorized, loading, markBooted]);
 
   const filteredLists = useMemo(() => {
     return lists.filter((l) => l.mode === activeTab);
@@ -100,7 +109,7 @@ export default function HomePage() {
   };
 
   if (!isReady) {
-    return <LoadingScreen />;
+    return hasBooted ? <MenuLoader /> : <LoadingScreen />;
   }
 
   if (!isAuthorized) {
@@ -108,7 +117,7 @@ export default function HomePage() {
   }
 
   if (loading && lists.length === 0) {
-    return <LoadingScreen />;
+    return hasBooted ? <MenuLoader /> : <LoadingScreen />;
   }
 
   return (

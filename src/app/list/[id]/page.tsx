@@ -12,6 +12,7 @@ import {
 import { useApp } from "@/components/AppProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { MenuLoader } from "@/components/MenuLoader";
 import { TelegramGate } from "@/components/TelegramGate";
 import { TierBoard } from "@/components/TierBoard";
 import { RankBoard } from "@/components/RankBoard";
@@ -34,7 +35,14 @@ export default function ListEditorPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const listId = params.id;
-  const { t, isReady, isAuthorized, showToast } = useApp();
+  const {
+    t,
+    isReady,
+    isAuthorized,
+    hasBooted,
+    markBooted,
+    showToast,
+  } = useApp();
 
   const [list, setList] = useState<TierListWithItems | null>(null);
   const [loading, setLoading] = useState(true);
@@ -89,6 +97,12 @@ export default function ListEditorPage() {
       loadList();
     }
   }, [isReady, isAuthorized, loadList]);
+
+  useEffect(() => {
+    if (isReady && (!isAuthorized || (!loading && list))) {
+      markBooted();
+    }
+  }, [isReady, isAuthorized, loading, list, markBooted]);
 
   const persistOrderDebounced = useCallback(
     (nextItems: TierItem[]) => {
@@ -284,7 +298,7 @@ export default function ListEditorPage() {
   };
 
   if (!isReady) {
-    return <LoadingScreen />;
+    return hasBooted ? <MenuLoader /> : <LoadingScreen />;
   }
 
   if (!isAuthorized) {
@@ -292,7 +306,7 @@ export default function ListEditorPage() {
   }
 
   if (loading || !list) {
-    return <LoadingScreen />;
+    return hasBooted ? <MenuLoader /> : <LoadingScreen />;
   }
 
   const selectedItem =

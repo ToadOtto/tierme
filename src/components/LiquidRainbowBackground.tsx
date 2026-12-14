@@ -9,7 +9,7 @@ export function LiquidRainbowBackground() {
       aria-hidden="true"
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none"
     >
-      <LiquidRainbowCanvas darkened />
+      <LiquidRainbowCanvas darkened scrollReactive />
     </div>
   );
 }

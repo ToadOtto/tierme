@@ -30,6 +30,8 @@ interface AppContextValue {
   isDevBypass: boolean;
   tgUser: TelegramUser | null;
   startParam: string | null;
+  hasBooted: boolean;
+  markBooted: () => void;
   showToast: (text: string, tone?: "info" | "success" | "error") => void;
 }
 
@@ -44,7 +46,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isDevBypass, setIsDevBypass] = useState(false);
   const [tgUser, setTgUser] = useState<TelegramUser | null>(null);
   const [startParam, setStartParam] = useState<string | null>(null);
+  const [hasBooted, setHasBooted] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const markBooted = useCallback(() => {
+    setHasBooted(true);
+  }, []);
 
   // Restore saved locale (defaults to Russian)
   useEffect(() => {
@@ -130,6 +137,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       isDevBypass,
       tgUser,
       startParam,
+      hasBooted,
+      markBooted,
       showToast,
     }),
     [
@@ -140,6 +149,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       isDevBypass,
       tgUser,
       startParam,
+      hasBooted,
+      markBooted,
       showToast,
     ]
   );
