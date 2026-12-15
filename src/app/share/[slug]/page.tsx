@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { Download, Layers, Loader2, Send } from "lucide-react";
+import { Download, Loader2, Send } from "lucide-react";
 import { toPng } from "html-to-image";
 import { useApp } from "@/components/AppProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -106,7 +106,7 @@ export default function SharedListPage() {
               href={botUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] transition"
             >
               <Send className="w-4 h-4" />
               {t.createOwnList}
@@ -129,9 +129,11 @@ export default function SharedListPage() {
       >
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 via-amber-400 to-blue-500 flex items-center justify-center shrink-0">
-              <Layers className="w-4 h-4 text-white" />
-            </div>
+            <img
+              src="/logo.png"
+              alt={t.appName}
+              className="w-8 h-8 rounded-xl object-cover shrink-0 ring-1 ring-white/25"
+            />
             <div className="min-w-0">
               <div className="font-bold text-sm truncate">
                 {list.title}
@@ -193,7 +195,7 @@ export default function SharedListPage() {
               href={botUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 transition shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] transition shadow-md"
             >
               <Send className="w-4 h-4" />
               {t.createOwnList}

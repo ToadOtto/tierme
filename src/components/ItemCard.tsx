@@ -22,7 +22,7 @@ export function ItemCard({
     ? "w-[66px] h-[66px] sm:w-[76px] sm:h-[76px]"
     : "w-[74px] h-[74px] sm:w-[86px] sm:h-[86px]";
 
-  const bgColor = item.color || "#3b82f6";
+  const bgColor = item.color || "#7da8dc";
 
   return (
     <div

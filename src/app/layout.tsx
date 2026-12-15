@@ -31,7 +31,7 @@ export default function RootLayout({
           strategy="beforeInteractive"
         />
       </head>
-      <body className="antialiased selection:bg-blue-500/30">
+      <body className="antialiased selection:bg-[#92c5f7]/30">
         <LiquidRainbowBackground />
         <div className="relative z-10 min-h-dvh">
           <AppProvider>{children}</AppProvider>

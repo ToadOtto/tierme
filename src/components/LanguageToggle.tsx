@@ -20,7 +20,7 @@ export function LanguageToggle() {
         onClick={() => setLocale("ru")}
         className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
           locale === "ru"
-            ? "bg-blue-500 text-white shadow-sm"
+            ? "bg-[#92c5f7] text-neutral-900 shadow-sm"
             : "opacity-70 hover:opacity-100"
         }`}
       >
@@ -31,7 +31,7 @@ export function LanguageToggle() {
         onClick={() => setLocale("en")}
         className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
           locale === "en"
-            ? "bg-blue-500 text-white shadow-sm"
+            ? "bg-[#92c5f7] text-neutral-900 shadow-sm"
             : "opacity-70 hover:opacity-100"
         }`}
       >

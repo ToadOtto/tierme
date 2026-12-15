@@ -84,7 +84,7 @@ export function CreateListModal({
               maxLength={100}
               autoFocus
               required
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2 focus:ring-blue-500/60"
+              className="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2 focus:ring-[#92c5f7]/60"
               style={{
                 backgroundColor: "var(--bg)",
                 borderColor: "var(--border)",
@@ -105,14 +105,14 @@ export function CreateListModal({
                 }}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                   mode === "tier"
-                    ? "border-blue-500 bg-blue-500/15 ring-1 ring-blue-500"
+                    ? "border-[#92c5f7] bg-[#92c5f7]/15 ring-1 ring-[#92c5f7]/70"
                     : "opacity-75 hover:opacity-100"
                 }`}
                 style={
                   mode === "tier" ? undefined : { borderColor: "var(--border)" }
                 }
               >
-                <Layers className="w-5 h-5 mb-1.5 text-blue-400" />
+                <Layers className="w-5 h-5 mb-1.5 text-[#92c5f7]" />
                 <div className="font-semibold text-sm">{t.modeTier}</div>
               </button>
 
@@ -124,14 +124,14 @@ export function CreateListModal({
                 }}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                   mode === "rank"
-                    ? "border-blue-500 bg-blue-500/15 ring-1 ring-blue-500"
+                    ? "border-[#92c5f7] bg-[#92c5f7]/15 ring-1 ring-[#92c5f7]/70"
                     : "opacity-75 hover:opacity-100"
                 }`}
                 style={
                   mode === "rank" ? undefined : { borderColor: "var(--border)" }
                 }
               >
-                <ListOrdered className="w-5 h-5 mb-1.5 text-amber-400" />
+                <ListOrdered className="w-5 h-5 mb-1.5 text-[#f6e38b]" />
                 <div className="font-semibold text-sm">{t.modeRank}</div>
               </button>
             </div>
@@ -149,7 +149,7 @@ export function CreateListModal({
             <button
               type="submit"
               disabled={!title.trim() || submitting}
-              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 disabled:opacity-50 transition cursor-pointer shadow-md"
+              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] disabled:opacity-50 transition cursor-pointer shadow-md"
             >
               {submitting ? t.saving : t.createBtn}
             </button>

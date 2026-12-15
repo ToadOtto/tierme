@@ -1,6 +1,6 @@
 "use client";
 
-import { Layers, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { LanguageToggle } from "./LanguageToggle";
 
@@ -25,9 +25,11 @@ export function TelegramGate() {
           borderColor: "var(--border)",
         }}
       >
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-400 to-blue-500 flex items-center justify-center shadow-lg">
-          <Layers className="w-8 h-8 text-white" />
-        </div>
+        <img
+          src="/logo.png"
+          alt={t.appName}
+          className="mx-auto w-16 h-16 rounded-2xl object-cover ring-1 ring-white/25"
+        />
 
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">
@@ -40,11 +42,11 @@ export function TelegramGate() {
 
         <div className="grid grid-cols-5 gap-1.5 py-2">
           {[
-            { label: "S", color: "#ff595e" },
-            { label: "A", color: "#ff924c" },
-            { label: "B", color: "#ffca3a" },
-            { label: "C", color: "#8ac926" },
-            { label: "D", color: "#1982c4" },
+            { label: "S", color: "#f49597" },
+            { label: "A", color: "#f6b889" },
+            { label: "B", color: "#f6e38b" },
+            { label: "C", color: "#a4e59e" },
+            { label: "D", color: "#92c5f7" },
           ].map((tier) => (
             <div
               key={tier.label}
@@ -61,7 +63,7 @@ export function TelegramGate() {
             href={botUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-semibold text-white bg-blue-500 hover:bg-blue-600 active:scale-[0.99] transition shadow-md"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] active:scale-[0.99] transition shadow-md"
           >
             <Send className="w-4 h-4" />
             {t.openInTelegram}

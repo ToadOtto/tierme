@@ -354,7 +354,7 @@ export default function ListEditorPage() {
                   }}
                   autoFocus
                   maxLength={100}
-                  className="w-full max-w-xs text-sm font-bold rounded-lg px-2 py-1 border outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full max-w-xs text-sm font-bold rounded-lg px-2 py-1 border outline-none focus:ring-1 focus:ring-[#92c5f7]/60"
                   style={{
                     backgroundColor: "var(--bg-secondary)",
                     borderColor: "var(--border)",
@@ -366,7 +366,7 @@ export default function ListEditorPage() {
                   onClick={() => setEditingTitle(true)}
                   className="text-left block max-w-full cursor-pointer group"
                 >
-                  <div className="font-bold text-sm sm:text-base truncate group-hover:text-blue-400 transition">
+                  <div className="font-bold text-sm sm:text-base truncate group-hover:text-[#92c5f7] transition">
                     {list.title}
                   </div>
                 </button>
@@ -378,13 +378,13 @@ export default function ListEditorPage() {
                   {t.itemsCount(list.items.length)}
                 </span>
                 {saveState === "saving" && (
-                  <span className="inline-flex items-center gap-1 text-blue-400">
+                  <span className="inline-flex items-center gap-1 text-[#92c5f7]">
                     <Loader2 className="w-3 h-3 animate-spin" />
                     {t.saving}
                   </span>
                 )}
                 {saveState === "saved" && (
-                  <span className="inline-flex items-center gap-0.5 text-emerald-400">
+                  <span className="inline-flex items-center gap-0.5 text-[#a4e59e]">
                     <Check className="w-3 h-3" />
                     {t.saved}
                   </span>
@@ -416,7 +416,7 @@ export default function ListEditorPage() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 transition cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] transition cursor-pointer shadow-xs"
             >
               <Share2 className="w-4 h-4" />
               <span className="hidden sm:inline">{t.shareTitle}</span>

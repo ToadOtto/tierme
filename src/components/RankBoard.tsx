@@ -33,11 +33,11 @@ import { triggerHaptic } from "@/lib/telegram-client";
 
 function rankBadgeStyle(rank: number): string {
   if (rank === 1)
-    return "bg-gradient-to-br from-amber-300 to-yellow-500 text-slate-950 shadow-amber-500/30 shadow-md";
+    return "bg-gradient-to-br from-[#f9e79f] to-[#f4d06f] text-neutral-900";
   if (rank === 2)
-    return "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-950";
+    return "bg-gradient-to-br from-[#e4e7ec] to-[#c4cad4] text-neutral-900";
   if (rank === 3)
-    return "bg-gradient-to-br from-amber-600 to-orange-700 text-white";
+    return "bg-gradient-to-br from-[#ebb38b] to-[#d9956c] text-neutral-900";
   return "bg-white/10 text-current";
 }
 
@@ -110,7 +110,7 @@ function SortableRankRow({
       {/* Thumbnail */}
       <div
         className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center ring-1 ring-white/15"
-        style={{ backgroundColor: item.image_url ? "#1a1a1a" : item.color || "#3b82f6" }}
+        style={{ backgroundColor: item.image_url ? "#1a1a1a" : item.color || "#7da8dc" }}
       >
         {item.image_url ? (
           <img
@@ -131,8 +131,8 @@ function SortableRankRow({
             {item.title}
           </span>
           {item.score !== null && (
-            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 shrink-0">
-              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+            <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f6e38b]/20 text-[#f6e38b] shrink-0">
+              <Star className="w-3 h-3 fill-[#f6e38b] text-[#f6e38b]" />
               {item.score}/10
             </span>
           )}
@@ -174,7 +174,7 @@ function SortableRankRow({
           <button
             type="button"
             onClick={() => onDelete?.(item.id)}
-            className="p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 cursor-pointer hidden sm:inline-flex"
+            className="p-1.5 rounded-lg text-[#f49597] hover:bg-[#f49597]/15 cursor-pointer hidden sm:inline-flex"
             title={t.deleteBtn}
           >
             <Trash2 className="w-4 h-4" />
@@ -258,7 +258,7 @@ export function RankBoard({
           <button
             type="button"
             onClick={onAddItem}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 active:scale-95 transition cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] active:scale-95 transition cursor-pointer shadow-sm"
           >
             <Plus className="w-4 h-4" />
             {t.addItem}
@@ -294,7 +294,7 @@ export function RankBoard({
                 <button
                   type="button"
                   onClick={onAddItem}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   {t.addItem}

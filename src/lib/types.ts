@@ -92,35 +92,35 @@ export const CATEGORY_EMOJI: Record<CategoryId, string> = {
 };
 
 export const DEFAULT_TIERS: TierDefinition[] = [
-  { id: "S", label: "S", color: "#ff595e", order: 0 },
-  { id: "A", label: "A", color: "#ff924c", order: 1 },
-  { id: "B", label: "B", color: "#ffca3a", order: 2 },
-  { id: "C", label: "C", color: "#8ac926", order: 3 },
-  { id: "D", label: "D", color: "#1982c4", order: 4 },
+  { id: "S", label: "S", color: "#f49597", order: 0 },
+  { id: "A", label: "A", color: "#f6b889", order: 1 },
+  { id: "B", label: "B", color: "#f6e38b", order: 2 },
+  { id: "C", label: "C", color: "#a4e59e", order: 3 },
+  { id: "D", label: "D", color: "#92c5f7", order: 4 },
 ];
 
 export const TIER_COLOR_PRESETS = [
-  "#ff595e",
-  "#ff924c",
-  "#ffca3a",
-  "#8ac926",
-  "#1982c4",
-  "#6a4c93",
-  "#e056fd",
-  "#00b894",
-  "#636e72",
+  "#f49597",
+  "#f6b889",
+  "#f6e38b",
+  "#a4e59e",
+  "#92c5f7",
+  "#b9b4f8",
+  "#f0b4ec",
+  "#96e0d4",
+  "#b8bcc4",
 ];
 
 export const ITEM_COLOR_PRESETS = [
-  "#3b82f6",
-  "#8b5cf6",
-  "#ec4899",
-  "#ef4444",
-  "#f97316",
-  "#eab308",
-  "#22c55e",
-  "#14b8a6",
-  "#64748b",
+  "#7da8dc",
+  "#9e90d8",
+  "#d88fb8",
+  "#df8488",
+  "#e2a275",
+  "#d9c26b",
+  "#7ec487",
+  "#74bfb5",
+  "#8e949e",
 ];
 
 export function isValidCategory(value: unknown): value is CategoryId {

@@ -163,10 +163,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           <div
             className={`px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl backdrop-blur-md border transition-all ${
               toast.tone === "error"
-                ? "bg-red-600/95 text-white border-red-400/40"
+                ? "bg-[#2b1d1f]/95 text-[#f7b8ba] border-[#f49597]/40"
                 : toast.tone === "success"
-                  ? "bg-emerald-600/95 text-white border-emerald-400/40"
-                  : "bg-neutral-900/95 text-white border-white/15"
+                  ? "bg-[#1d2b21]/95 text-[#b7edb2] border-[#a4e59e]/40"
+                  : "bg-[#1f1f1f]/95 text-neutral-100 border-white/15"
             }`}
           >
             {toast.text}

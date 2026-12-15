@@ -281,7 +281,7 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={(e) => handleDeleteList(e, list.id)}
-                        className="p-1 -mr-1 rounded-lg text-white/80 opacity-80 hover:opacity-100 hover:text-red-300 hover:bg-white/10 transition cursor-pointer shrink-0"
+                        className="p-1 -mr-1 rounded-lg text-white/80 opacity-80 hover:opacity-100 hover:text-[#f49597] hover:bg-white/10 transition cursor-pointer shrink-0"
                         title={t.deleteBtn}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -312,7 +312,7 @@ export default function HomePage() {
                               key={item.id}
                               className="flex-1 min-w-0 h-full flex items-center justify-center text-2xl"
                               style={{
-                                backgroundColor: item.color || "#3b82f6",
+                                backgroundColor: item.color || "#7da8dc",
                               }}
                             >
                               <span className="drop-shadow-xs">
@@ -341,7 +341,7 @@ export default function HomePage() {
                         <span className="inline-flex items-center gap-1">
                           {list.is_public ? (
                             <>
-                              <Globe className="w-3 h-3 text-emerald-400" />
+                              <Globe className="w-3 h-3 text-[#a4e59e]" />
                               {t.publicBadge}
                             </>
                           ) : (

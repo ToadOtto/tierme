@@ -120,7 +120,7 @@ export function TierSettingsModal({
                   value={row.label}
                   maxLength={20}
                   onChange={(e) => updateRow(index, { label: e.target.value })}
-                  className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-sm border outline-none focus:ring-1 focus:ring-blue-500"
+                  className="flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-sm border outline-none focus:ring-1 focus:ring-[#92c5f7]/60"
                   style={{
                     backgroundColor: "var(--bg-secondary)",
                     borderColor: "var(--border)",
@@ -146,7 +146,7 @@ export function TierSettingsModal({
                   type="button"
                   disabled={draft.length <= 1}
                   onClick={() => deleteRow(index)}
-                  className="p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 disabled:opacity-30 cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#f49597] hover:bg-[#f49597]/15 disabled:opacity-30 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -195,7 +195,7 @@ export function TierSettingsModal({
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 disabled:opacity-50 cursor-pointer"
+            className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] disabled:opacity-50 cursor-pointer"
           >
             {saving ? t.saving : t.saveBtn}
           </button>

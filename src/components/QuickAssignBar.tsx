@@ -70,7 +70,7 @@ export function QuickAssignBar({
             <button
               type="button"
               onClick={() => onDelete(item.id)}
-              className="p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 transition cursor-pointer"
+              className="p-1.5 rounded-lg text-[#f49597] hover:bg-[#f49597]/15 transition cursor-pointer"
               title={t.deleteBtn}
             >
               <Trash2 className="w-4 h-4" />

@@ -136,7 +136,7 @@ export function ShareExportModal({
           }}
         >
           <div className="flex items-center gap-2.5">
-            <Globe className="w-5 h-5 text-blue-400 shrink-0" />
+            <Globe className="w-5 h-5 text-[#92c5f7] shrink-0" />
             <div className="text-sm font-semibold">{t.publicAccessLabel}</div>
           </div>
           <button
@@ -146,7 +146,7 @@ export function ShareExportModal({
             role="switch"
             aria-checked={isPublic}
             className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
-              isPublic ? "bg-blue-500" : "bg-neutral-700"
+              isPublic ? "bg-[#92c5f7]" : "bg-neutral-700"
             }`}
           >
             <div
@@ -177,7 +177,7 @@ export function ShareExportModal({
                 style={{ borderColor: "var(--border)" }}
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-emerald-400" />
+                  <Check className="w-4 h-4 text-[#a4e59e]" />
                 ) : (
                   <Copy className="w-4 h-4" />
                 )}
@@ -186,7 +186,7 @@ export function ShareExportModal({
               <button
                 type="button"
                 onClick={handleShareTelegram}
-                className="py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2.5 px-3 rounded-xl text-xs font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] transition flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 {t.shareInTelegram}

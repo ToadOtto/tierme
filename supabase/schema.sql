@@ -18,11 +18,11 @@ create table if not exists public.tier_lists (
   category text not null default 'other',
   mode text not null default 'tier',
   tiers jsonb not null default '[
-    {"id":"S","label":"S","color":"#ff595e","order":0},
-    {"id":"A","label":"A","color":"#ff924c","order":1},
-    {"id":"B","label":"B","color":"#ffca3a","order":2},
-    {"id":"C","label":"C","color":"#8ac926","order":3},
-    {"id":"D","label":"D","color":"#1982c4","order":4}
+    {"id":"S","label":"S","color":"#f49597","order":0},
+    {"id":"A","label":"A","color":"#f6b889","order":1},
+    {"id":"B","label":"B","color":"#f6e38b","order":2},
+    {"id":"C","label":"C","color":"#a4e59e","order":3},
+    {"id":"D","label":"D","color":"#92c5f7","order":4}
   ]'::jsonb,
   is_public boolean not null default false,
   created_at timestamptz not null default now(),

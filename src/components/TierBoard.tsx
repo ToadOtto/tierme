@@ -102,7 +102,7 @@ function TierRow({
     <div
       ref={setNodeRef}
       className={`flex items-stretch border-b last:border-b-0 transition-colors ${
-        highlighted ? "bg-blue-500/15 ring-1 ring-inset ring-blue-400/50" : ""
+        highlighted ? "bg-[#92c5f7]/15 ring-1 ring-inset ring-[#92c5f7]/55" : ""
       }`}
       style={{ borderColor: "var(--border)" }}
     >
@@ -157,7 +157,7 @@ function UnrankedPool({
     <div
       ref={setNodeRef}
       className={`rounded-2xl border p-3.5 transition-colors ${
-        highlighted ? "ring-2 ring-blue-500 bg-blue-500/10" : ""
+        highlighted ? "ring-2 ring-[#92c5f7]/70 bg-[#92c5f7]/10" : ""
       }`}
       style={{
         backgroundColor: "var(--bg-secondary)",
@@ -175,7 +175,7 @@ function UnrankedPool({
         <button
           type="button"
           onClick={onAddItem}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-blue-500 hover:bg-blue-600 active:scale-95 transition cursor-pointer shadow-xs"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] active:scale-95 transition cursor-pointer shadow-xs"
         >
           <Plus className="w-3.5 h-3.5" />
           {t.addItem}

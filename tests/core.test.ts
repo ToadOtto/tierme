@@ -124,15 +124,15 @@ test("buildTierDistributionGradient reflects per-tier item percentages", () => {
     D: 1,
   });
   assert.ok(grad);
-  assert.ok(grad.includes("#ff595e 0.0%"));
-  assert.ok(grad.includes("#ffca3a"));
-  assert.ok(grad.includes("#1982c4 100.0%"));
-  assert.equal(grad.includes("#ff924c"), false);
-  assert.equal(grad.includes("#8ac926"), false);
+  assert.ok(grad.includes("#f49597 0.0%"));
+  assert.ok(grad.includes("#f6e38b"));
+  assert.ok(grad.includes("#92c5f7 100.0%"));
+  assert.equal(grad.includes("#f6b889"), false);
+  assert.equal(grad.includes("#a4e59e"), false);
 
   // Single active tier -> 100% of that tier's color
   const single = buildTierDistributionGradient(DEFAULT_TIERS, { C: 3 });
-  assert.equal(single, "linear-gradient(90deg, #8ac926 0%, #8ac926 100%)");
+  assert.equal(single, "linear-gradient(90deg, #a4e59e 0%, #a4e59e 100%)");
 
   // Empty counts -> falls back to equal tier palette
   const emptyFallback = buildTierDistributionGradient(DEFAULT_TIERS, {});

@@ -231,7 +231,7 @@ export function ItemModal({
                   <button
                     type="button"
                     onClick={() => setImageUrl(null)}
-                    className="px-2.5 py-1.5 rounded-xl text-xs font-medium text-red-400 hover:bg-red-500/10 transition cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#f49597] hover:bg-[#f49597]/15 transition cursor-pointer"
                   >
                     {t.removePhoto}
                   </button>
@@ -252,7 +252,7 @@ export function ItemModal({
               maxLength={80}
               required
               autoFocus
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2 focus:ring-blue-500/60"
+              className="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2 focus:ring-[#92c5f7]/60"
               style={{
                 backgroundColor: "var(--bg)",
                 borderColor: "var(--border)",
@@ -286,7 +286,7 @@ export function ItemModal({
                         type="button"
                         onClick={() => setEmoji(em)}
                         className={`w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0 cursor-pointer transition ${
-                          emoji === em ? "bg-blue-500/25 ring-1 ring-blue-500" : "hover:bg-white/10"
+                          emoji === em ? "bg-[#92c5f7]/25 ring-1 ring-[#92c5f7]" : "hover:bg-white/10"
                         }`}
                       >
                         {em}
@@ -333,7 +333,7 @@ export function ItemModal({
                   step={0.5}
                   value={score}
                   onChange={(e) => setScore(e.target.value)}
-                  className="w-full rounded-xl px-3.5 py-2 text-sm border outline-none focus:ring-2 focus:ring-blue-500/60"
+                  className="w-full rounded-xl px-3.5 py-2 text-sm border outline-none focus:ring-2 focus:ring-[#92c5f7]/60"
                   style={{
                     backgroundColor: "var(--bg)",
                     borderColor: "var(--border)",
@@ -349,7 +349,7 @@ export function ItemModal({
                   onChange={(e) => setNote(e.target.value)}
                   rows={2}
                   maxLength={300}
-                  className="w-full rounded-xl px-3.5 py-2 text-sm border outline-none focus:ring-2 focus:ring-blue-500/60 resize-none"
+                  className="w-full rounded-xl px-3.5 py-2 text-sm border outline-none focus:ring-2 focus:ring-[#92c5f7]/60 resize-none"
                   style={{
                     backgroundColor: "var(--bg)",
                     borderColor: "var(--border)",
@@ -365,7 +365,7 @@ export function ItemModal({
                 type="button"
                 onClick={handleDelete}
                 disabled={submitting}
-                className="p-2.5 rounded-xl text-red-400 border border-red-500/30 hover:bg-red-500/15 transition cursor-pointer"
+                className="p-2.5 rounded-xl text-[#f49597] border border-[#f49597]/35 hover:bg-[#f49597]/15 transition cursor-pointer"
                 title={t.deleteBtn}
               >
                 <Trash2 className="w-4 h-4" />
@@ -382,7 +382,7 @@ export function ItemModal({
             <button
               type="submit"
               disabled={!title.trim() || submitting || uploading}
-              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 disabled:opacity-50 transition cursor-pointer shadow-md"
+              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] disabled:opacity-50 transition cursor-pointer shadow-md"
             >
               {submitting ? t.saving : t.saveBtn}
             </button>
