@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { AppProvider } from "@/components/AppProvider";
+import { DesktopWindowShell } from "@/components/DesktopWindowShell";
 import { LiquidRainbowBackground } from "@/components/LiquidRainbowBackground";
 import "./globals.css";
 
@@ -33,13 +34,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-[#92c5f7]/30">
         <LiquidRainbowBackground />
-        <div className="desktop-app-stage relative z-10 min-h-dvh">
-          <div className="desktop-app-shell">
-            <div id="app-scroll-container" className="desktop-app-scroll">
-              <AppProvider>{children}</AppProvider>
-            </div>
-          </div>
-        </div>
+        <AppProvider>
+          <DesktopWindowShell>{children}</DesktopWindowShell>
+        </AppProvider>
       </body>
     </html>
   );

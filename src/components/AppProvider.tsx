@@ -167,7 +167,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     <AppContext.Provider value={value}>
       {children}
       {toast && (
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center">
+        <div className="desktop-toast-pos fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center">
           <div
             className={`px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl backdrop-blur-md border transition-all ${
               toast.tone === "error"

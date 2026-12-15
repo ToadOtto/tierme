@@ -14,6 +14,9 @@ export interface TelegramWebApp {
   expand: () => void;
   requestFullscreen?: () => void;
   exitFullscreen?: () => void;
+  close?: () => void;
+  onEvent?: (eventType: string, callback: () => void) => void;
+  offEvent?: (eventType: string, callback: () => void) => void;
   isVersionAtLeast?: (version: string) => boolean;
   disableVerticalSwipes?: () => void;
   enableClosingConfirmation?: () => void;
