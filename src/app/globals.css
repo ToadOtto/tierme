@@ -31,17 +31,18 @@ body {
   min-height: 100dvh;
 }
 
-/* Custom thin scrollbars for desktop */
+/* Hide scrollbars globally while keeping scrolling functional */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.24);
-  border-radius: 999px;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .no-scrollbar::-webkit-scrollbar {
