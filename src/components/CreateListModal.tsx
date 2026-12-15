@@ -132,7 +132,7 @@ export function CreateListModal({
             <button
               type="submit"
               disabled={!title.trim() || submitting}
-              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-white border border-white/40 ring-1 ring-inset ring-white/25 bg-white/20 hover:bg-white/28 active:bg-white/15 backdrop-blur-md disabled:opacity-45 transition cursor-pointer"
+              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-neutral-900 border border-white/25 bg-[#92c5f7] hover:bg-[#a6cff9] active:scale-[0.99] disabled:opacity-50 transition cursor-pointer shadow-xs"
             >
               {submitting ? t.saving : t.createBtn}
             </button>
