@@ -28,6 +28,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useApp } from "./AppProvider";
+import { BodyPortal } from "./BodyPortal";
 import type { TierItem } from "@/lib/types";
 import { triggerHaptic } from "@/lib/telegram-client";
 
@@ -327,19 +328,21 @@ export function RankBoard({
                 ))}
               </SortableContext>
 
-              <DragOverlay>
-                {activeItem ? (
-                  <div
-                    className="px-4 py-3 rounded-xl border shadow-2xl font-bold text-sm"
-                    style={{
-                      backgroundColor: "var(--bg-section)",
-                      borderColor: "var(--border)",
-                    }}
-                  >
-                    {activeItem.title}
-                  </div>
-                ) : null}
-              </DragOverlay>
+              <BodyPortal>
+                <DragOverlay>
+                  {activeItem ? (
+                    <div
+                      className="px-4 py-3 rounded-xl border shadow-2xl font-bold text-sm"
+                      style={{
+                        backgroundColor: "var(--bg-section)",
+                        borderColor: "var(--border)",
+                      }}
+                    >
+                      {activeItem.title}
+                    </div>
+                  ) : null}
+                </DragOverlay>
+              </BodyPortal>
             </DndContext>
           )}
         </div>

@@ -322,3 +322,51 @@ body,
 .neon-gradient-card.is-drag-placeholder::after {
   opacity: 0 !important;
 }
+
+/* Desktop medium square container (~half screen) while keeping mobile & narrow popups full-bleed */
+.desktop-app-shell,
+.desktop-app-scroll {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+@media (min-width: 821px) and (min-height: 621px) {
+  .desktop-app-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px;
+  }
+
+  .desktop-app-shell {
+    position: relative;
+    width: min(740px, 86dvh, 92vw);
+    height: min(740px, 86dvh, 92vw);
+    min-height: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    transform: translateZ(0);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(20, 20, 20, 0.34);
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .desktop-app-scroll {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .desktop-app-shell .min-h-dvh {
+    min-height: 100%;
+  }
+
+  .desktop-app-shell .max-h-\[90dvh\] {
+    max-height: calc(100% - 2rem);
+  }
+}

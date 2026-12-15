@@ -189,8 +189,13 @@ export function LiquidRainbowCanvas({
     const scrollLoc = gl.getUniformLocation(program, "uScroll");
     if (darkenedLoc) gl.uniform1f(darkenedLoc, darkened ? 1.0 : 0.0);
 
+    const scrollEl = document.getElementById("app-scroll-container");
     const readNormalizedScroll = () => {
       if (!scrollReactive) return 0;
+      const elY = scrollEl ? Math.max(0, scrollEl.scrollTop || 0) : 0;
+      if (elY > 0 && scrollEl) {
+        return elY / Math.max(scrollEl.clientHeight, 1);
+      }
       const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
       return y / Math.max(window.innerHeight, 1);
     };
@@ -201,8 +206,15 @@ export function LiquidRainbowCanvas({
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, darkened ? 1.5 : 2);
-      const width = Math.max(1, Math.floor(window.innerWidth * dpr));
-      const height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(
+        1,
+        Math.floor((rect.width > 0 ? rect.width : window.innerWidth) * dpr)
+      );
+      const height = Math.max(
+        1,
+        Math.floor((rect.height > 0 ? rect.height : window.innerHeight) * dpr)
+      );
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -229,6 +241,7 @@ export function LiquidRainbowCanvas({
 
     if (scrollReactive) {
       window.addEventListener("scroll", handleScroll, { passive: true });
+      scrollEl?.addEventListener("scroll", handleScroll, { passive: true });
     }
 
     const startTime = performance.now();
@@ -255,6 +268,7 @@ export function LiquidRainbowCanvas({
       window.removeEventListener("resize", resize);
       if (scrollReactive) {
         window.removeEventListener("scroll", handleScroll);
+        scrollEl?.removeEventListener("scroll", handleScroll);
       }
       if (buffer) gl.deleteBuffer(buffer);
       gl.deleteProgram(program);

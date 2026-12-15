@@ -25,6 +25,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { Plus } from "lucide-react";
 import { useApp } from "./AppProvider";
+import { BodyPortal } from "./BodyPortal";
 import { ItemCard } from "./ItemCard";
 import type { TierDefinition, TierItem } from "@/lib/types";
 import { triggerHaptic } from "@/lib/telegram-client";
@@ -462,12 +463,12 @@ export function TierBoard({
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4 items-start">
+      <div className="grid grid-cols-1 gap-4 items-start">
         <div>
           {boardElement}
         </div>
 
-        <div className="lg:sticky lg:top-20">
+        <div>
           <UnrankedPool
             items={poolItems}
             selectedItemId={selectedItemId}
@@ -478,13 +479,15 @@ export function TierBoard({
         </div>
       </div>
 
-      <DragOverlay>
-        {activeItem ? (
-          <div className="rotate-2 scale-105 shadow-2xl">
-            <ItemCard item={activeItem} />
-          </div>
-        ) : null}
-      </DragOverlay>
+      <BodyPortal>
+        <DragOverlay>
+          {activeItem ? (
+            <div className="rotate-2 scale-105 shadow-2xl">
+              <ItemCard item={activeItem} />
+            </div>
+          ) : null}
+        </DragOverlay>
+      </BodyPortal>
     </DndContext>
   );
 }
