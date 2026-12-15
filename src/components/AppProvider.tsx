@@ -11,6 +11,7 @@ import React, {
 import { dictionaries, type Dictionary, type Locale } from "@/lib/i18n";
 import {
   getTelegramWebApp,
+  isDesktopTelegramPlatform,
   isDevBypassClient,
 } from "@/lib/telegram-client";
 import type { TelegramUser } from "@/lib/types";
@@ -84,6 +85,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           tg.ready();
           tg.expand();
           tg.disableVerticalSwipes?.();
+          if (
+            isDesktopTelegramPlatform(tg.platform) &&
+            !tg.isFullscreen &&
+            typeof tg.requestFullscreen === "function"
+          ) {
+            tg.requestFullscreen();
+          }
         } catch {
           // Ignore SDK quirks on older Telegram versions
         }

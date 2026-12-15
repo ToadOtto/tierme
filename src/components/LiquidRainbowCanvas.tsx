@@ -225,6 +225,11 @@ export function LiquidRainbowCanvas({
 
     resize();
     window.addEventListener("resize", resize);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => resize())
+        : null;
+    resizeObserver?.observe(canvas);
 
     const reducedMotion = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)"
@@ -266,6 +271,7 @@ export function LiquidRainbowCanvas({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      resizeObserver?.disconnect();
       if (scrollReactive) {
         window.removeEventListener("scroll", handleScroll);
         scrollEl?.removeEventListener("scroll", handleScroll);

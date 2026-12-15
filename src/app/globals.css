@@ -330,19 +330,19 @@ body,
   min-height: 100dvh;
 }
 
-@media (min-width: 821px) and (min-height: 621px) {
+@media (min-width: 760px) and (min-height: 520px) {
   .desktop-app-stage {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100dvh;
-    padding: 24px;
+    padding: max(44px, var(--tg-content-safe-area-inset-top, 0px), 24px) 24px 24px;
   }
 
   .desktop-app-shell {
     position: relative;
-    width: min(740px, 86dvh, 92vw);
-    height: min(740px, 86dvh, 92vw);
+    width: min(740px, 84dvh, 90vw);
+    height: min(740px, 84dvh, 90vw);
     min-height: 0;
     border-radius: 28px;
     overflow: hidden;
