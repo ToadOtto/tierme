@@ -11,7 +11,6 @@ import React, {
 import { dictionaries, type Dictionary, type Locale } from "@/lib/i18n";
 import {
   getTelegramWebApp,
-  isDesktopTelegramPlatform,
   isDevBypassClient,
 } from "@/lib/telegram-client";
 import type { TelegramUser } from "@/lib/types";
@@ -85,13 +84,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           tg.ready();
           tg.expand();
           tg.disableVerticalSwipes?.();
-          if (
-            isDesktopTelegramPlatform(tg.platform) &&
-            !tg.isFullscreen &&
-            typeof tg.requestFullscreen === "function"
-          ) {
-            tg.requestFullscreen();
-          }
+          tg.setHeaderColor?.("#161616");
+          tg.setBackgroundColor?.("#161616");
         } catch {
           // Ignore SDK quirks on older Telegram versions
         }
@@ -167,7 +161,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     <AppContext.Provider value={value}>
       {children}
       {toast && (
-        <div className="desktop-toast-pos fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center">
+        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center">
           <div
             className={`px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl backdrop-blur-md border transition-all ${
               toast.tone === "error"
