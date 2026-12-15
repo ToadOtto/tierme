@@ -53,13 +53,7 @@ export function CreateListModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
-      <div
-        className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border p-5 pb-safe shadow-2xl max-h-[90dvh] overflow-y-auto"
-        style={{
-          backgroundColor: "var(--bg-secondary)",
-          borderColor: "var(--border)",
-        }}
-      >
+      <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-white/25 ring-1 ring-inset ring-white/15 bg-[#1f1f1f]/90 backdrop-blur-md p-5 pb-safe max-h-[90dvh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold">{t.createModalTitle}</h2>
           <button
@@ -84,11 +78,7 @@ export function CreateListModal({
               maxLength={100}
               autoFocus
               required
-              className="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2 focus:ring-[#92c5f7]/60"
-              style={{
-                backgroundColor: "var(--bg)",
-                borderColor: "var(--border)",
-              }}
+              className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-white/20 bg-white/[0.05] outline-none focus:border-white/45 focus:ring-2 focus:ring-white/20 transition"
             />
           </div>
 
@@ -105,12 +95,9 @@ export function CreateListModal({
                 }}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                   mode === "tier"
-                    ? "border-[#92c5f7] bg-[#92c5f7]/15 ring-1 ring-[#92c5f7]/70"
-                    : "opacity-75 hover:opacity-100"
+                    ? "border-white/45 bg-white/12 ring-1 ring-inset ring-white/25"
+                    : "border-white/15 bg-white/[0.03] opacity-75 hover:opacity-100 hover:border-white/30"
                 }`}
-                style={
-                  mode === "tier" ? undefined : { borderColor: "var(--border)" }
-                }
               >
                 <Layers className="w-5 h-5 mb-1.5 text-[#92c5f7]" />
                 <div className="font-semibold text-sm">{t.modeTier}</div>
@@ -124,12 +111,9 @@ export function CreateListModal({
                 }}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                   mode === "rank"
-                    ? "border-[#92c5f7] bg-[#92c5f7]/15 ring-1 ring-[#92c5f7]/70"
-                    : "opacity-75 hover:opacity-100"
+                    ? "border-white/45 bg-white/12 ring-1 ring-inset ring-white/25"
+                    : "border-white/15 bg-white/[0.03] opacity-75 hover:opacity-100 hover:border-white/30"
                 }`}
-                style={
-                  mode === "rank" ? undefined : { borderColor: "var(--border)" }
-                }
               >
                 <ListOrdered className="w-5 h-5 mb-1.5 text-[#f6e38b]" />
                 <div className="font-semibold text-sm">{t.modeRank}</div>
@@ -141,15 +125,14 @@ export function CreateListModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-medium border hover:bg-white/5 transition cursor-pointer"
-              style={{ borderColor: "var(--border)" }}
+              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-medium border border-white/20 bg-white/[0.04] hover:bg-white/10 hover:border-white/30 transition cursor-pointer"
             >
               {t.cancelBtn}
             </button>
             <button
               type="submit"
               disabled={!title.trim() || submitting}
-              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-neutral-900 bg-[#92c5f7] hover:bg-[#a6cff9] disabled:opacity-50 transition cursor-pointer shadow-md"
+              className="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-neutral-900 border border-white/25 bg-[#92c5f7] hover:bg-[#a6cff9] disabled:opacity-50 transition cursor-pointer"
             >
               {submitting ? t.saving : t.createBtn}
             </button>
