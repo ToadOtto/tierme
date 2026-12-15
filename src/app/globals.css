@@ -76,6 +76,8 @@ body {
 
 .neon-gradient-card::before,
 .neon-gradient-card::after,
+.neon-gradient-circle::before,
+.neon-gradient-circle::after,
 .neon-mobile-border-ring,
 .neon-mobile-glow-ring {
   background: linear-gradient(
@@ -204,8 +206,55 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .neon-gradient-card::before,
   .neon-gradient-card::after,
+  .neon-gradient-circle::before,
+  .neon-gradient-circle::after,
   .neon-mobile-border-ring,
   .neon-mobile-glow-ring {
     animation: none !important;
   }
+}
+
+.neon-gradient-circle {
+  position: relative;
+}
+
+.neon-gradient-circle::before,
+.neon-gradient-circle::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0;
+}
+
+.neon-gradient-circle::before {
+  inset: -2px;
+  padding: 2px;
+  transition: opacity 180ms ease;
+  z-index: 20;
+}
+
+.neon-gradient-circle::after {
+  inset: -3px;
+  padding: 4px;
+  filter: blur(10px);
+  transition: opacity 200ms ease;
+  z-index: -1;
+}
+
+.neon-gradient-circle:hover,
+.neon-gradient-circle:active,
+.neon-gradient-circle:focus-visible {
+  border-color: transparent;
+}
+
+.neon-gradient-circle:hover::before,
+.neon-gradient-circle:active::before,
+.neon-gradient-circle:focus-visible::before {
+  opacity: 1;
+}
+
+.neon-gradient-circle:hover::after,
+.neon-gradient-circle:active::after,
+.neon-gradient-circle:focus-visible::after {
+  opacity: 0.65;
 }

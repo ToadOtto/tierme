@@ -378,9 +378,9 @@ export default function HomePage() {
           onClick={() => setCreateOpen(true)}
           aria-label={t.newList}
           title={t.newList}
-          className="w-14 h-14 rounded-full bg-neutral-700/90 hover:bg-neutral-600 active:scale-95 text-neutral-100 border border-white/15 shadow-xl backdrop-blur-md flex items-center justify-center transition cursor-pointer"
+          className="neon-gradient-circle w-14 h-14 rounded-full bg-neutral-700/90 hover:bg-neutral-600 active:scale-95 text-neutral-100 border border-white/15 shadow-xl backdrop-blur-md flex items-center justify-center transition cursor-pointer"
         >
-          <Plus className="w-6 h-6" strokeWidth={2.2} />
+          <Plus className="relative z-10 w-6 h-6" strokeWidth={2.2} />
         </button>
       </div>
 
