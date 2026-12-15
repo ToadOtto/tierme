@@ -316,7 +316,7 @@ export default function ListEditorPage() {
 
   return (
     <div
-      className={`min-h-dvh ${selectedItem ? "pb-36" : "pb-12"}`}
+      className={`min-h-dvh ${selectedItem ? "pb-48 sm:pb-36" : "pb-12"}`}
     >
       {/* Editor Header */}
       <header
