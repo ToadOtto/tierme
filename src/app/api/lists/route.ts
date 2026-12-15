@@ -13,17 +13,39 @@ import {
 
 export const dynamic = "force-dynamic";
 
+function isMissingPositionColumnError(
+  error: { code?: string; message?: string } | null | undefined
+): boolean {
+  if (!error) return false;
+  if (error.code === "42703" || error.code === "PGRST204") return true;
+  return (
+    typeof error.message === "string" &&
+    error.message.toLowerCase().includes("position")
+  );
+}
+
 export async function GET(request: Request) {
   try {
     const user = authenticateRequest(request);
     await ensureTelegramUser(user);
 
     const supabase = getSupabaseAdmin();
-    const { data: lists, error } = await supabase
+    let { data: lists, error } = await supabase
       .from("tier_lists")
       .select("*")
       .eq("owner_telegram_id", user.id)
+      .order("position", { ascending: true })
       .order("updated_at", { ascending: false });
+
+    if (error && isMissingPositionColumnError(error)) {
+      const fallback = await supabase
+        .from("tier_lists")
+        .select("*")
+        .eq("owner_telegram_id", user.id)
+        .order("updated_at", { ascending: false });
+      lists = fallback.data;
+      error = fallback.error;
+    }
 
     if (error) throw new Error(error.message);
 
@@ -151,6 +173,88 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ list: created }, { status: 201 });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function PUT(request: Request) {
+  try {
+    const user = authenticateRequest(request);
+    await ensureTelegramUser(user);
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || !Array.isArray(body.ids)) {
+      return NextResponse.json({ error: "Invalid ids array" }, { status: 400 });
+    }
+
+    const uniqueIds: string[] = [];
+    const seen = new Set<string>();
+    for (const rawId of body.ids) {
+      if (typeof rawId !== "string") continue;
+      const trimmed = rawId.trim();
+      if (!trimmed || seen.has(trimmed)) continue;
+      seen.add(trimmed);
+      uniqueIds.push(trimmed);
+      if (uniqueIds.length >= 200) break;
+    }
+
+    if (uniqueIds.length === 0) {
+      return NextResponse.json({ ok: true });
+    }
+
+    const supabase = getSupabaseAdmin();
+    const { data: ownedRows, error: ownedError } = await supabase
+      .from("tier_lists")
+      .select("id")
+      .eq("owner_telegram_id", user.id)
+      .in("id", uniqueIds);
+
+    if (ownedError) throw new Error(ownedError.message);
+
+    const ownedSet = new Set((ownedRows ?? []).map((row) => row.id as string));
+    const ownedIds = uniqueIds.filter((id) => ownedSet.has(id));
+
+    if (ownedIds.length === 0) {
+      return NextResponse.json({ ok: true });
+    }
+
+    const { error: firstError } = await supabase
+      .from("tier_lists")
+      .update({ position: 0 })
+      .eq("id", ownedIds[0])
+      .eq("owner_telegram_id", user.id);
+
+    if (firstError && isMissingPositionColumnError(firstError)) {
+      const baseTime = Date.now();
+      const results = await Promise.all(
+        ownedIds.map((id, idx) =>
+          supabase
+            .from("tier_lists")
+            .update({ updated_at: new Date(baseTime - idx * 1000).toISOString() })
+            .eq("id", id)
+            .eq("owner_telegram_id", user.id)
+        )
+      );
+      const failed = results.find((res) => res.error);
+      if (failed?.error) throw new Error(failed.error.message);
+    } else if (firstError) {
+      throw new Error(firstError.message);
+    } else if (ownedIds.length > 1) {
+      const results = await Promise.all(
+        ownedIds.slice(1).map((id, idx) =>
+          supabase
+            .from("tier_lists")
+            .update({ position: idx + 1 })
+            .eq("id", id)
+            .eq("owner_telegram_id", user.id)
+        )
+      );
+      const failed = results.find((res) => res.error);
+      if (failed?.error) throw new Error(failed.error.message);
+    }
+
+    return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err);
   }

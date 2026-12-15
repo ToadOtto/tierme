@@ -79,6 +79,12 @@ export const api = {
       method: "DELETE",
     }),
 
+  reorderLists: (ids: string[]) =>
+    apiFetch<{ ok: boolean }>("/api/lists", {
+      method: "PUT",
+      body: JSON.stringify({ ids }),
+    }),
+
   createItem: (
     listId: string,
     payload: {

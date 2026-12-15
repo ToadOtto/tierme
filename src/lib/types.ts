@@ -47,6 +47,7 @@ export interface TierList {
   mode: ListMode;
   tiers: TierDefinition[];
   is_public: boolean;
+  position?: number;
   created_at: string;
   updated_at: string;
   item_count?: number;

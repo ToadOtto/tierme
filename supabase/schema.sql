@@ -25,6 +25,7 @@ create table if not exists public.tier_lists (
     {"id":"D","label":"D","color":"#92c5f7","order":4}
   ]'::jsonb,
   is_public boolean not null default false,
+  position integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint tier_lists_mode_check check (mode in ('tier', 'rank')),
@@ -48,7 +49,7 @@ create table if not exists public.tier_items (
 );
 
 create index if not exists idx_tier_lists_owner
-  on public.tier_lists(owner_telegram_id, updated_at desc);
+  on public.tier_lists(owner_telegram_id, position asc, updated_at desc);
 
 create index if not exists idx_tier_lists_slug
   on public.tier_lists(slug);

@@ -209,7 +209,9 @@ body {
   .neon-gradient-circle::before,
   .neon-gradient-circle::after,
   .neon-mobile-border-ring,
-  .neon-mobile-glow-ring {
+  .neon-mobile-glow-ring,
+  .card-drag-wobble,
+  .card-reorder-jiggle {
     animation: none !important;
   }
 }
@@ -257,4 +259,65 @@ body {
 .neon-gradient-circle:active::after,
 .neon-gradient-circle:focus-visible::after {
   opacity: 0.65;
+}
+
+/* Main menu card drag physics & wobble */
+@keyframes card-drag-wobble {
+  0% {
+    transform: rotate(-1.1deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+  100% {
+    transform: rotate(-1.1deg);
+  }
+}
+
+@keyframes card-reorder-jiggle {
+  0% {
+    transform: rotate(-0.55deg);
+  }
+  50% {
+    transform: rotate(0.55deg);
+  }
+  100% {
+    transform: rotate(-0.55deg);
+  }
+}
+
+.card-drag-wobble {
+  animation: card-drag-wobble 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.card-reorder-jiggle {
+  animation: card-reorder-jiggle 0.34s ease-in-out infinite;
+  will-change: transform;
+}
+
+.neon-gradient-card.is-dragging-overlay::before {
+  display: block;
+  opacity: 1;
+}
+
+.neon-gradient-card.is-dragging-overlay::after {
+  display: block;
+  opacity: 0.68;
+}
+
+.neon-gradient-card.is-dragging-overlay .neon-gradient-card-inner {
+  border-color: transparent;
+}
+
+.neon-gradient-card.is-dragging-overlay .neon-mobile-border-mask,
+.neon-gradient-card.is-dragging-overlay .neon-mobile-glow-mask,
+.neon-gradient-card.is-drag-placeholder .neon-mobile-border-mask,
+.neon-gradient-card.is-drag-placeholder .neon-mobile-glow-mask {
+  display: none;
+}
+
+.neon-gradient-card.is-drag-placeholder::before,
+.neon-gradient-card.is-drag-placeholder::after {
+  opacity: 0 !important;
 }
