@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Maximize2, Minimize2, Minus, X } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { getTelegramWebApp } from "@/lib/telegram-client";
@@ -12,6 +12,11 @@ export function DesktopWindowShell({
 }) {
   const { t } = useApp();
   const [expanded, setExpanded] = useState(false);
+  const [inTelegram, setInTelegram] = useState(false);
+
+  useEffect(() => {
+    setInTelegram(Boolean(getTelegramWebApp()?.initData));
+  }, []);
 
   const handleMinimize = () => {
     try {
@@ -61,49 +66,45 @@ export function DesktopWindowShell({
   };
 
   return (
-    <div
-      className={`desktop-app-stage relative z-10 min-h-dvh ${
-        expanded ? "is-expanded" : ""
-      }`}
-    >
-      <div className="desktop-app-shell">
-        <div className="desktop-window-bar" role="banner">
-          <div className="flex items-center gap-2">
-            <img
-              src="/logo.png"
-              alt={t.appName}
-              className="w-5 h-5 rounded-md object-cover ring-1 ring-white/20"
-            />
-            <span className="text-xs font-bold tracking-tight text-white/90">
-              {t.appName}
-            </span>
-          </div>
+    <>
+      <div className="desktop-window-bar" role="banner">
+        <div className="flex items-center gap-2">
+          <img
+            src="/logo.png"
+            alt={t.appName}
+            className="w-5 h-5 rounded-md object-cover ring-1 ring-white/20"
+          />
+          <span className="text-xs font-bold tracking-tight text-white/90">
+            {t.appName}
+          </span>
+        </div>
 
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={handleMinimize}
-              title={t.windowMinimize}
-              aria-label={t.windowMinimize}
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/12 transition cursor-pointer"
-            >
-              <Minus className="w-3.5 h-3.5" />
-            </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={handleMinimize}
+            title={t.windowMinimize}
+            aria-label={t.windowMinimize}
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/12 transition cursor-pointer"
+          >
+            <Minus className="w-3.5 h-3.5" />
+          </button>
 
-            <button
-              type="button"
-              onClick={handleToggleExpand}
-              title={expanded ? t.windowRestore : t.windowMaximize}
-              aria-label={expanded ? t.windowRestore : t.windowMaximize}
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/12 transition cursor-pointer"
-            >
-              {expanded ? (
-                <Minimize2 className="w-3.5 h-3.5" />
-              ) : (
-                <Maximize2 className="w-3.5 h-3.5" />
-              )}
-            </button>
+          <button
+            type="button"
+            onClick={handleToggleExpand}
+            title={expanded ? t.windowRestore : t.windowMaximize}
+            aria-label={expanded ? t.windowRestore : t.windowMaximize}
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/12 transition cursor-pointer"
+          >
+            {expanded ? (
+              <Minimize2 className="w-3.5 h-3.5" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5" />
+            )}
+          </button>
 
+          {!inTelegram && (
             <button
               type="button"
               onClick={handleClose}
@@ -113,15 +114,21 @@ export function DesktopWindowShell({
             >
               <X className="w-3.5 h-3.5" />
             </button>
-          </div>
+          )}
         </div>
+      </div>
 
-        <div className="desktop-app-viewport">
+      <div
+        className={`desktop-app-stage relative z-10 min-h-dvh ${
+          expanded ? "is-expanded" : ""
+        }`}
+      >
+        <div className="desktop-app-shell">
           <div id="app-scroll-container" className="desktop-app-scroll">
             {children}
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

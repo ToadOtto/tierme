@@ -195,7 +195,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       {children}
       {toast && (
         <div
-          className="fixed left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center"
+          className="desktop-toast-pos fixed left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center"
           style={{ top: "calc(0.75rem + var(--app-top-inset))" }}
         >
           <div
