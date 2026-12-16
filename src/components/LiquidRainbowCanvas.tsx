@@ -88,14 +88,17 @@ const FRAGMENT_SHADER = `
 
     float phase = fract((1.0 - uv.y) * 0.55 + uScroll * 0.35 + s1 * 0.45 + 0.15);
     vec3 col = samplePastelTierPalette(phase);
-    float darkLum = mix(0.88, 1.04, clamp(0.5 - s2 * 0.38, 0.0, 1.0));
+    float darkLum = mix(0.82, 1.12, clamp(0.5 - s2 * 0.44, 0.0, 1.0));
     float brightLum = mix(0.91, 1.01, clamp(0.5 - s2 * 0.32, 0.0, 1.0));
 
     vec3 brightBase = mix(col * brightLum, vec3(0.92, 0.91, 0.93), 0.22);
     float gray = dot(brightBase, vec3(0.299, 0.587, 0.114));
     vec3 brightRgb = mix(brightBase, vec3(gray), 0.10);
 
-    vec3 darkRgb = col * darkLum * 0.26 + vec3(0.01, 0.01, 0.01);
+    vec3 darkBase = col * darkLum * 0.30 + vec3(0.008, 0.008, 0.008);
+    float darkGray = dot(darkBase, vec3(0.299, 0.587, 0.114));
+    vec3 darkSat = mix(vec3(darkGray), darkBase, 1.15);
+    vec3 darkRgb = (darkSat - vec3(0.22)) * 1.15 + vec3(0.22);
     vec3 rgb = mix(brightRgb, darkRgb, uDarkened);
 
     gl_FragColor = vec4(clamp(rgb, 0.0, 1.0), 1.0);
@@ -275,7 +278,7 @@ export function LiquidRainbowCanvas({
   }, [darkened, scrollReactive]);
 
   const fallbackBackground = darkened
-    ? "linear-gradient(180deg, #2b1d21 0%, #2c231c 17%, #2b291e 33%, #1c2920 50%, #1c242e 67%, #1e1f2d 83%, #2a1e2c 100%)"
+    ? "linear-gradient(180deg, #352126 0%, #372a20 17%, #353222 33%, #203326 50%, #202b3a 67%, #232438 83%, #342237 100%)"
     : "linear-gradient(180deg, #f3bfc3 0%, #f4d6bc 17%, #f3ecc4 33%, #c1eec8 50%, #c0dbf2 67%, #c8c6f2 83%, #edc5f2 100%)";
 
   return (
