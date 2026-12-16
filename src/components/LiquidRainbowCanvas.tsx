@@ -18,6 +18,8 @@ const FRAGMENT_SHADER = `
   uniform float iGlobalTime;
   uniform float uDarkened;
   uniform float uScroll;
+  uniform float uBrightness;
+  uniform float uContrast;
 
   vec3 permute(vec3 x) {
     return mod(((x * 34.0) + 1.0) * x, 289.0);
@@ -99,7 +101,13 @@ const FRAGMENT_SHADER = `
     float darkGray = dot(darkBase, vec3(0.299, 0.587, 0.114));
     vec3 darkSat = mix(vec3(darkGray), darkBase, 1.15);
     vec3 darkRgb = (darkSat - vec3(0.22)) * 1.15 + vec3(0.22);
-    vec3 rgb = mix(brightRgb, darkRgb, uDarkened);
+
+    float innerGray = dot(darkRgb, vec3(0.299, 0.587, 0.114));
+    vec3 darkBoosted = mix(vec3(innerGray), darkRgb, uContrast);
+    darkBoosted = (darkBoosted - vec3(0.24)) * uContrast + vec3(0.24);
+    darkBoosted *= uBrightness;
+
+    vec3 rgb = mix(brightRgb, darkBoosted, uDarkened);
 
     gl_FragColor = vec4(clamp(rgb, 0.0, 1.0), 1.0);
   }
@@ -124,15 +132,28 @@ function compileShader(
 interface LiquidRainbowCanvasProps {
   darkened?: boolean;
   scrollReactive?: boolean;
+  speed?: number;
+  timeOffset?: number;
+  brightnessBoost?: number;
+  contrastBoost?: number;
   className?: string;
 }
 
 export function LiquidRainbowCanvas({
   darkened = false,
   scrollReactive = false,
+  speed = 1,
+  timeOffset = 0,
+  brightnessBoost = 1,
+  contrastBoost = 1,
   className = "",
 }: LiquidRainbowCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const speedRef = useRef(speed);
+
+  useEffect(() => {
+    speedRef.current = speed;
+  }, [speed]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -190,7 +211,11 @@ export function LiquidRainbowCanvas({
     const timeLoc = gl.getUniformLocation(program, "iGlobalTime");
     const darkenedLoc = gl.getUniformLocation(program, "uDarkened");
     const scrollLoc = gl.getUniformLocation(program, "uScroll");
+    const brightnessLoc = gl.getUniformLocation(program, "uBrightness");
+    const contrastLoc = gl.getUniformLocation(program, "uContrast");
     if (darkenedLoc) gl.uniform1f(darkenedLoc, darkened ? 1.0 : 0.0);
+    if (brightnessLoc) gl.uniform1f(brightnessLoc, brightnessBoost);
+    if (contrastLoc) gl.uniform1f(contrastLoc, contrastBoost);
 
     const scrollEl = document.getElementById("app-scroll-container");
     const readNormalizedScroll = () => {
@@ -252,15 +277,19 @@ export function LiquidRainbowCanvas({
       scrollEl?.addEventListener("scroll", handleScroll, { passive: true });
     }
 
-    const startTime = performance.now();
+    let lastNow = performance.now();
+    let elapsed = timeOffset;
     let rafId = 0;
 
     if (reducedMotion) {
-      if (timeLoc) gl.uniform1f(timeLoc, 0.0);
+      if (timeLoc) gl.uniform1f(timeLoc, timeOffset);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     } else {
       const render = (now: number) => {
-        if (timeLoc) gl.uniform1f(timeLoc, (now - startTime) * 0.001);
+        const dt = Math.min(0.1, Math.max(0, (now - lastNow) * 0.001));
+        lastNow = now;
+        elapsed += dt * speedRef.current;
+        if (timeLoc) gl.uniform1f(timeLoc, elapsed);
         if (scrollReactive) {
           currentScroll += (targetScroll - currentScroll) * 0.14;
           if (scrollLoc) gl.uniform1f(scrollLoc, currentScroll);
@@ -282,10 +311,12 @@ export function LiquidRainbowCanvas({
       if (buffer) gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [darkened, scrollReactive]);
+  }, [darkened, scrollReactive, timeOffset, brightnessBoost, contrastBoost]);
 
   const fallbackBackground = darkened
-    ? "linear-gradient(180deg, #352126 0%, #372a20 17%, #353222 33%, #203326 50%, #202b3a 67%, #232438 83%, #342237 100%)"
+    ? brightnessBoost > 1
+      ? "linear-gradient(180deg, #43282f 0%, #463527 17%, #433f2a 33%, #284130 50%, #28364a 67%, #2c2d48 83%, #412945 100%)"
+      : "linear-gradient(180deg, #352126 0%, #372a20 17%, #353222 33%, #203326 50%, #202b3a 67%, #232438 83%, #342237 100%)"
     : "linear-gradient(180deg, #f3bfc3 0%, #f4d6bc 17%, #f3ecc4 33%, #c1eec8 50%, #c0dbf2 67%, #c8c6f2 83%, #edc5f2 100%)";
 
   return (

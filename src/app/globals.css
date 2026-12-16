@@ -338,69 +338,45 @@ body,
   pointer-events: none;
 }
 
-.desktop-window-bar {
-  display: none;
-}
-
 .desktop-app-shell,
+.desktop-app-viewport,
 .desktop-app-scroll {
   width: 100%;
   min-height: 100dvh;
 }
 
 @media (min-width: 760px) and (min-height: 520px) {
-  .tg-top-inset-bar {
-    display: none;
-  }
-
-  .desktop-window-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 60;
-    height: max(40px, var(--app-top-inset));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 max(92px, calc(var(--tg-content-safe-area-inset-right, 0px) + 92px)) 0 16px;
-    background: rgba(22, 22, 22, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    user-select: none;
-  }
-
-  .desktop-toast-pos {
-    top: calc(max(40px, var(--app-top-inset)) + 12px) !important;
-  }
-
   .desktop-app-stage {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100dvh;
-    padding: calc(max(40px, var(--app-top-inset)) + 16px) 24px 24px;
+    padding: max(44px, var(--app-top-inset)) 24px 24px;
   }
 
   .desktop-app-shell {
     --app-top-inset: 0px;
     position: relative;
-    width: min(740px, max(540px, 67dvh), calc(100dvh - max(40px, var(--app-top-inset)) - 48px), 90vw);
-    height: min(740px, max(540px, 67dvh), calc(100dvh - max(40px, var(--app-top-inset)) - 48px), 90vw);
+    display: flex;
+    flex-direction: column;
+    width: min(740px, max(540px, 67dvh), 86dvh, 90vw);
+    height: min(740px, max(540px, 67dvh), 86dvh, 90vw);
     min-height: 0;
     border-radius: 28px;
     overflow: hidden;
-    transform: translateZ(0);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(20, 20, 20, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: #161616;
     box-shadow:
       0 28px 80px rgba(0, 0, 0, 0.52),
       inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    transition:
-      width 220ms ease,
-      height 220ms ease,
-      border-radius 220ms ease;
+  }
+
+  .desktop-app-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    transform: translateZ(0);
   }
 
   .desktop-app-scroll {
@@ -409,21 +385,6 @@ body,
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-  }
-
-  .desktop-app-stage.is-expanded {
-    padding: max(40px, var(--app-top-inset)) 0 0 0;
-    align-items: stretch;
-    justify-content: stretch;
-  }
-
-  .desktop-app-stage.is-expanded .desktop-app-shell {
-    width: 100%;
-    height: calc(100dvh - max(40px, var(--app-top-inset)));
-    border-radius: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
   }
 
   .desktop-app-shell .min-h-dvh {
