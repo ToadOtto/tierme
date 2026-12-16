@@ -82,6 +82,10 @@ export const dictionaries = {
     sharedBy: "Автор:",
     readOnlyHint: "Режим просмотра",
     createOwnList: "Создать свой в Telegram",
+    windowMinimize: "Свернуть",
+    windowMaximize: "На весь экран",
+    windowRestore: "Квадратный режим",
+    windowClose: "Закрыть",
   },
   en: {
     appName: "TierMe",
@@ -157,6 +161,10 @@ export const dictionaries = {
     sharedBy: "By:",
     readOnlyHint: "View only",
     createOwnList: "Create yours in Telegram",
+    windowMinimize: "Minimize",
+    windowMaximize: "Full screen",
+    windowRestore: "Square mode",
+    windowClose: "Close",
   },
 } as const;
 

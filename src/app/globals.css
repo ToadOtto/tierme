@@ -338,7 +338,12 @@ body,
   pointer-events: none;
 }
 
+.desktop-window-bar {
+  display: none;
+}
+
 .desktop-app-shell,
+.desktop-app-viewport,
 .desktop-app-scroll {
   width: 100%;
   min-height: 100dvh;
@@ -350,23 +355,51 @@ body,
     align-items: center;
     justify-content: center;
     min-height: 100dvh;
-    padding: 24px;
+    padding: max(44px, var(--app-top-inset)) 24px 24px;
   }
 
   .desktop-app-shell {
     --app-top-inset: 0px;
     position: relative;
-    width: min(740px, max(540px, 67dvh), 88dvh, 90vw);
-    height: min(740px, max(540px, 67dvh), 88dvh, 90vw);
+    display: flex;
+    flex-direction: column;
+    width: min(740px, max(540px, 67dvh), 86dvh, 90vw);
+    height: min(740px, max(540px, 67dvh), 86dvh, 90vw);
     min-height: 0;
     border-radius: 28px;
     overflow: hidden;
-    transform: translateZ(0);
     border: 1px solid rgba(255, 255, 255, 0.22);
     background: rgba(20, 20, 20, 0.34);
     box-shadow:
       0 28px 80px rgba(0, 0, 0, 0.52),
       inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition:
+      width 220ms ease,
+      height 220ms ease,
+      border-radius 220ms ease;
+  }
+
+  .desktop-window-bar {
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 0 14px;
+    background: rgba(22, 22, 22, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    user-select: none;
+    z-index: 20;
+  }
+
+  .desktop-app-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    transform: translateZ(0);
   }
 
   .desktop-app-scroll {
@@ -375,6 +408,18 @@ body,
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
+  }
+
+  .desktop-app-stage.is-expanded {
+    padding: max(44px, var(--app-top-inset)) 16px 16px;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .desktop-app-stage.is-expanded .desktop-app-shell {
+    width: 100%;
+    height: calc(100dvh - max(44px, var(--app-top-inset)) - 16px);
+    border-radius: 20px;
   }
 
   .desktop-app-shell .min-h-dvh {
