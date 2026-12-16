@@ -51,27 +51,6 @@ export function getTelegramWebApp(): TelegramWebApp | null {
   return window.Telegram?.WebApp ?? null;
 }
 
-export function isDesktopTelegramPlatform(platform?: string): boolean {
-  const p = (platform ?? "").toLowerCase();
-  if (p === "android" || p === "android_x" || p === "ios") {
-    return false;
-  }
-  if (
-    p === "tdesktop" ||
-    p === "macos" ||
-    p === "web" ||
-    p === "weba" ||
-    p === "unigram"
-  ) {
-    return true;
-  }
-  return (
-    typeof window !== "undefined" &&
-    !window.matchMedia?.("(hover: none) and (pointer: coarse)").matches &&
-    window.screen.width >= 900
-  );
-}
-
 export function isDevBypassClient(): boolean {
   return (
     process.env.NODE_ENV === "development" &&
