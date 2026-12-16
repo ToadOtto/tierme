@@ -9,6 +9,10 @@
   --accent: #92c5f7;
   --accent-text: #161616;
   --border: rgba(255, 255, 255, 0.14);
+  --app-top-inset: calc(
+    var(--tg-safe-area-inset-top, 0px) +
+      var(--tg-content-safe-area-inset-top, 0px)
+  );
 }
 
 html {
@@ -321,4 +325,15 @@ body,
 .neon-gradient-card.is-drag-placeholder::before,
 .neon-gradient-card.is-drag-placeholder::after {
   opacity: 0 !important;
+}
+
+.tg-top-inset-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-top-inset);
+  z-index: 40;
+  background-color: var(--bg);
+  pointer-events: none;
 }

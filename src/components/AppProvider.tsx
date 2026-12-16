@@ -11,6 +11,7 @@ import React, {
 import { dictionaries, type Dictionary, type Locale } from "@/lib/i18n";
 import {
   getTelegramWebApp,
+  isDesktopTelegramPlatform,
   isDevBypassClient,
 } from "@/lib/telegram-client";
 import type { TelegramUser } from "@/lib/types";
@@ -77,45 +78,77 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Initialize Telegram WebApp SDK
   useEffect(() => {
-    const init = () => {
-      const tg = getTelegramWebApp();
-      if (tg && tg.initData && tg.initData.length > 0) {
-        try {
-          tg.ready();
-          tg.expand();
-          tg.disableVerticalSwipes?.();
-          tg.setHeaderColor?.("#161616");
-          tg.setBackgroundColor?.("#161616");
-        } catch {
-          // Ignore SDK quirks on older Telegram versions
+    const tg = getTelegramWebApp();
+    if (tg && tg.initData && tg.initData.length > 0) {
+      const syncTopInset = () => {
+        const total =
+          (tg.safeAreaInset?.top ?? 0) + (tg.contentSafeAreaInset?.top ?? 0);
+        if (total > 0) {
+          document.documentElement.style.setProperty(
+            "--app-top-inset",
+            `${total}px`
+          );
+        } else {
+          document.documentElement.style.removeProperty("--app-top-inset");
         }
-        setTgUser(tg.initDataUnsafe?.user ?? null);
-        setStartParam(tg.initDataUnsafe?.start_param ?? null);
-        setIsAuthorized(true);
-        setIsDevBypass(false);
-        setIsReady(true);
-        return;
+      };
+
+      try {
+        tg.ready();
+        tg.expand();
+        tg.disableVerticalSwipes?.();
+        tg.setHeaderColor?.("#161616");
+        tg.setBackgroundColor?.("#161616");
+        if (
+          isDesktopTelegramPlatform(tg.platform) &&
+          !tg.isFullscreen &&
+          typeof tg.requestFullscreen === "function"
+        ) {
+          tg.requestFullscreen();
+        }
+        syncTopInset();
+      } catch {
+        // Ignore SDK quirks on older Telegram versions
       }
 
-      if (isDevBypassClient()) {
-        setTgUser({
-          id: 999999001,
-          first_name: "Local Dev",
-          username: "tierme_dev",
-        });
-        setIsAuthorized(true);
-        setIsDevBypass(true);
-        setIsReady(true);
-        return;
+      const insetEvents = [
+        "fullscreenChanged",
+        "safeAreaChanged",
+        "contentSafeAreaChanged",
+        "viewportChanged",
+      ];
+      for (const evt of insetEvents) {
+        tg.onEvent?.(evt, syncTopInset);
       }
 
-      setIsAuthorized(false);
+      setTgUser(tg.initDataUnsafe?.user ?? null);
+      setStartParam(tg.initDataUnsafe?.start_param ?? null);
+      setIsAuthorized(true);
       setIsDevBypass(false);
       setIsReady(true);
-    };
 
-    // Slight defer if script just loaded
-    init();
+      return () => {
+        for (const evt of insetEvents) {
+          tg.offEvent?.(evt, syncTopInset);
+        }
+      };
+    }
+
+    if (isDevBypassClient()) {
+      setTgUser({
+        id: 999999001,
+        first_name: "Local Dev",
+        username: "tierme_dev",
+      });
+      setIsAuthorized(true);
+      setIsDevBypass(true);
+      setIsReady(true);
+      return;
+    }
+
+    setIsAuthorized(false);
+    setIsDevBypass(false);
+    setIsReady(true);
   }, []);
 
   const showToast = useCallback(
@@ -161,7 +194,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     <AppContext.Provider value={value}>
       {children}
       {toast && (
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center">
+        <div
+          className="fixed left-1/2 -translate-x-1/2 z-[100] px-4 pointer-events-none w-full max-w-sm flex justify-center"
+          style={{ top: "calc(0.75rem + var(--app-top-inset))" }}
+        >
           <div
             className={`px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl backdrop-blur-md border transition-all ${
               toast.tone === "error"

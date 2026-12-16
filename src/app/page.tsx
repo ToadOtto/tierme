@@ -576,8 +576,9 @@ export default function HomePage() {
     <div className="min-h-dvh pb-28">
       {/* Fixed scroll-locked top bar with mode switcher */}
       <header
-        className="fixed top-0 inset-x-0 z-30 border-b backdrop-blur-md"
+        className="fixed inset-x-0 z-30 border-b backdrop-blur-md"
         style={{
+          top: "var(--app-top-inset)",
           backgroundColor:
             "color-mix(in srgb, var(--bg) 78%, transparent)",
           borderColor: "var(--border)",

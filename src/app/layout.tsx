@@ -33,7 +33,11 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-[#92c5f7]/30">
         <LiquidRainbowBackground />
-        <div className="relative z-10 min-h-dvh">
+        <div aria-hidden="true" className="tg-top-inset-bar" />
+        <div
+          className="relative z-10 min-h-dvh"
+          style={{ paddingTop: "var(--app-top-inset)" }}
+        >
           <AppProvider>{children}</AppProvider>
         </div>
       </body>

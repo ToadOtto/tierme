@@ -120,8 +120,9 @@ export default function SharedListPage() {
   return (
     <div className="min-h-dvh pb-12">
       <header
-        className="sticky top-0 z-30 border-b backdrop-blur-md"
+        className="sticky z-30 border-b backdrop-blur-md"
         style={{
+          top: "var(--app-top-inset)",
           backgroundColor:
             "color-mix(in srgb, var(--bg) 90%, transparent)",
           borderColor: "var(--border)",
