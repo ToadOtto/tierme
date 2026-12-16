@@ -35,10 +35,14 @@ export default function RootLayout({
         <LiquidRainbowBackground />
         <div aria-hidden="true" className="tg-top-inset-bar" />
         <div
-          className="relative z-10 min-h-dvh"
+          className="desktop-app-stage relative z-10 min-h-dvh"
           style={{ paddingTop: "var(--app-top-inset)" }}
         >
-          <AppProvider>{children}</AppProvider>
+          <div className="desktop-app-shell">
+            <div id="app-scroll-container" className="desktop-app-scroll">
+              <AppProvider>{children}</AppProvider>
+            </div>
+          </div>
         </div>
       </body>
     </html>

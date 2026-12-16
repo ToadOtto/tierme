@@ -402,15 +402,18 @@ export default function HomePage() {
       rafId = window.requestAnimationFrame(updateMobileNeonMask);
     };
 
+    const scrollEl = document.getElementById("app-scroll-container");
     updateMobileNeonMask();
     const settleTimer = window.setTimeout(updateMobileNeonMask, 300);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    scrollEl?.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate, { passive: true });
     mq.addEventListener?.("change", scheduleUpdate);
 
     return () => {
       window.clearTimeout(settleTimer);
       window.removeEventListener("scroll", scheduleUpdate);
+      scrollEl?.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       mq.removeEventListener?.("change", scheduleUpdate);
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -637,7 +640,7 @@ export default function HomePage() {
 
         {/* Content */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
@@ -672,7 +675,7 @@ export default function HomePage() {
             >
               <div
                 ref={gridRef}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
               >
                 {filteredLists.map((list, idx) => (
                   <SortableListCard

@@ -337,3 +337,51 @@ body,
   background-color: var(--bg);
   pointer-events: none;
 }
+
+.desktop-app-shell,
+.desktop-app-scroll {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+@media (min-width: 760px) and (min-height: 520px) {
+  .desktop-app-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px;
+  }
+
+  .desktop-app-shell {
+    --app-top-inset: 0px;
+    position: relative;
+    width: min(740px, max(540px, 67dvh), 88dvh, 90vw);
+    height: min(740px, max(540px, 67dvh), 88dvh, 90vw);
+    min-height: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    transform: translateZ(0);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(20, 20, 20, 0.34);
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .desktop-app-scroll {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .desktop-app-shell .min-h-dvh {
+    min-height: 100%;
+  }
+
+  .desktop-app-shell .max-h-\[90dvh\] {
+    max-height: calc(100% - 2rem);
+  }
+}

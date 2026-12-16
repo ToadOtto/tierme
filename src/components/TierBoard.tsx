@@ -463,12 +463,12 @@ export function TierBoard({
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4 items-start">
+      <div className="grid grid-cols-1 gap-4 items-start">
         <div>
           {boardElement}
         </div>
 
-        <div className="lg:sticky lg:top-20">
+        <div>
           <UnrankedPool
             items={poolItems}
             selectedItemId={selectedItemId}
